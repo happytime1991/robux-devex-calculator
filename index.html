@@ -145,6 +145,7 @@ select:focus-visible{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba
 .result.is-alt{background:rgba(139,167,255,.07);border-color:rgba(139,167,255,.26)}
 .result.is-alt .r-value{color:var(--blue)}
 .result.is-warn{background:rgba(255,196,107,.08);border-color:rgba(255,196,107,.3)}
+.result[hidden]{display:none}
 .result.is-warn .r-value{color:var(--amber)}
 
 /* copy button */
@@ -363,10 +364,10 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
             <button type="button" data-amount="5000">5,000</button>
             <button type="button" data-amount="30000">30,000</button>
           </div>
-          <div class="result is-warn" style="gap:8px">
+          <div class="result is-warn" id="reverseHint" style="gap:8px" hidden>
             <span class="r-label" style="grid-column:1/-1">Reverse formula</span>
-            <span class="r-value" style="grid-column:1/-1;text-align:left;color:var(--amber);font-size:14.5px">Sale price = Payout ÷ 0.70</span>
-            <span class="r-note">To net 700 R$, list the item at 1,000 R$. Round up to the nearest whole Robux.</span>
+            <span class="r-value" id="reverseFormula" style="grid-column:1/-1;text-align:left;color:var(--amber);font-size:14.5px">Sale price = Payout ÷ 0.70</span>
+            <span class="r-note" id="reverseHintNote">Round up to the nearest whole Robux.</span>
           </div>
         </div>
 
@@ -850,11 +851,13 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
     var v = parseVal(taxAmount);
     var gross, net;
 
+    var exact = 0;
     if (taxMode === "forward") {
       gross = v;
       net = gross * (1 - FEE);
     } else {
-      gross = Math.ceil(v / (1 - FEE));
+      exact = v / (1 - FEE);
+      gross = Math.ceil(exact - 1e-9);
       net = gross * (1 - FEE);
     }
 
@@ -867,11 +870,19 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       setText("taxNet", rx(net));
       setText("taxMainLabel", "You receive (70%)");
       setText("taxNetNote", "Sale price " + rx(gross) + " × 70% after Roblox's 30% marketplace fee");
+      var hint = document.getElementById("reverseHint");
+      if (hint) hint.hidden = true;
     } else {
       setText("taxNet", rx(gross));
-      setText("taxMainLabel", "Price to list at");
-      setText("taxNetNote", "Rounded up from " + num(v / (1 - FEE), 2) + " R$ — listing at " + rx(gross)
-        + " leaves you " + rx(net) + " after the 30% fee");
+      setText("taxMainLabel", "Sale price");
+      setText("taxNetNote", rx(v) + " ÷ 0.70 = " + num(exact, 2) + " R$ → list at " + rx(gross)
+        + " R$, which pays you " + rx(net) + " after the 30% fee");
+      var hintEl = document.getElementById("reverseHint");
+      if (hintEl) hintEl.hidden = false;
+      setText("reverseFormula", "Sale price = " + rx(v) + " ÷ 0.70 = " + rx(gross));
+      setText("reverseHintNote", num(exact, 2) === num(gross, 0)
+        ? "List at exactly " + rx(gross) + " R$."
+        : "Round up to the nearest whole Robux: " + num(exact, 2) + " → " + rx(gross) + ".");
     }
     setText("taxFee", rx(fee));
     setText("taxCash", money(cashUsd));
