@@ -404,7 +404,7 @@
       gross = Math.ceil(exact - 1e-9);
       fee = gross - net;
       setText("taxMainLabel", "List price for that payout");
-      setText("taxNetNote", rx(net) + " ÷ 0.70 = " + exact.toFixed(2) + " R$ → list at " + rx(gross));
+      setText("taxNetNote", rx(net) + " ÷ 0.70 = " + exact.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + " R$ → list at " + rx(gross));
       setText("taxFeeLabel", "Roblox keeps (30%)");
       setText("taxFeeNote", "Deducted from the list price before your share");
       setText("taxBuyerNote", "The player spends " + rx(gross) + " to pay you " + rx(net));
