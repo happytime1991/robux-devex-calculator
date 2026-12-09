@@ -73,17 +73,17 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;color:var(--text);font-size:17px;text-decoration:none}
 .brand:hover{text-decoration:none}
 .brand-mark{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:linear-gradient(150deg,rgba(124,245,168,.22),rgba(139,167,255,.16));border:1px solid var(--line-strong);display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--mint)}
-.brand span{color:var(--mint)}
+.brand span span{color:var(--mint)}
 .head-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 .head-nav::-webkit-scrollbar{display:none}
 .head-nav a{color:var(--muted);font-size:14px;font-weight:600;padding:8px 11px;border-radius:9px;white-space:nowrap}
 .head-nav a:hover{color:var(--text);background:rgba(255,255,255,.05);text-decoration:none}
 
 /* hero */
-.hero{padding:52px 0 8px;text-align:center}
+.hero{padding:52px 0 4px;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);background:var(--mint-dim);border:1px solid rgba(124,245,168,.24);padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(30px,5.4vw,50px);font-weight:850;margin:18px auto 14px;max-width:17ch}
-.hero h1 em{font-style:normal;color:var(--mint)}
+.hero h1{font-size:clamp(30px,5.4vw,50px);font-weight:850;margin:18px auto 14px}
+.h1-sub{display:block;font-size:clamp(14px,2.3vw,19px);font-weight:650;color:var(--mint);letter-spacing:0;line-height:1.4;margin-top:14px}
 .lede{color:var(--muted);font-size:clamp(15.5px,2.2vw,18px);max-width:64ch;margin:0 auto}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 0}
 .chip{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--muted)}
@@ -91,13 +91,14 @@ p{margin:0}
 .stamp{margin:18px 0 0;font-size:12.5px;color:#7c8aa3}
 
 /* ad slot */
-.ad-slot{margin:30px auto 0;max-width:970px;padding:0 20px;text-align:center}
+.ad-slot{margin:14px auto 0;max-width:970px;padding:0 20px;text-align:center}
+.ad-slot:empty{min-height:0}
 
 /* sections */
-.section{padding:40px 0 8px}
+.section{padding:34px 0 8px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
 .section h2{font-size:clamp(21px,3.2vw,29px);font-weight:800}
-.section h2 .num{color:var(--mint);font-family:var(--mono);font-size:.72em;margin-right:8px;vertical-align:2px}
+.section h2 .num{color:var(--mint);font-family:var(--mono);font-size:.72em;margin-right:2px;vertical-align:2px}
 .section-sub{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:70ch}
 
 /* cards */
@@ -232,7 +233,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="./" aria-label="RobuxCalc home">
-      <span class="brand-mark" aria-hidden="true">R</span>Robux<span>Calc</span>
+      <span class="brand-mark" aria-hidden="true">R</span><span class="brand-text">Robux<span>Calc</span></span>
     </a>
     <nav class="head-nav" aria-label="Sections">
       <a href="#converter">Converter</a>
@@ -247,7 +248,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
 <main id="main">
   <section class="hero wrap">
     <span class="eyebrow">Official DevEx rate · Updated 10 Dec 2026</span>
-    <h1>Robux to USD Calculator <em>— DevEx, 30% Tax &amp; Payout</em></h1>
+    <h1>Robux to USD Calculator<span class="h1-sub">DevEx rate · 30% marketplace tax · payout minimum</span></h1>
     <p class="lede">Three calculators in one page: convert Robux to real money at the official rate, take the 30% marketplace fee off any sale price, and check whether you have hit the 30,000 Earned Robux payout minimum.</p>
     <div class="chips" aria-label="Key rates">
       <div class="chip">DevEx rate <b>$0.0038</b>/R$</div>
@@ -264,7 +265,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   <section class="section wrap" id="converter">
     <div class="section-head">
       <div>
-        <h2><span class="num">01</span>Robux ⇄ Money Converter</h2>
+        <h2><span class="num">01</span> Robux ⇄ Money Converter</h2>
         <p class="section-sub">The same Robux is worth very different amounts depending on whether you are cashing out as a creator or buying them as a player.</p>
       </div>
     </div>
@@ -336,7 +337,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   <section class="section wrap" id="tax">
     <div class="section-head">
       <div>
-        <h2><span class="num">02</span>Roblox 30% Marketplace Tax Calculator</h2>
+        <h2><span class="num">02</span> Roblox 30% Marketplace Tax Calculator</h2>
         <p class="section-sub">Roblox keeps 30% of every in-experience sale (game passes, developer products, subscriptions, private servers). Creators receive 70%.</p>
       </div>
     </div>
@@ -408,7 +409,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   <section class="section wrap" id="devex">
     <div class="section-head">
       <div>
-        <h2><span class="num">03</span>DevEx Payout &amp; Eligibility Estimator</h2>
+        <h2><span class="num">03</span> DevEx Payout &amp; Eligibility Estimator</h2>
         <p class="section-sub">DevEx pays out only <strong>Earned Robux</strong> — not Robux you bought, were gifted, or received as a membership stipend — and only once you hold at least 30,000 of them.</p>
       </div>
     </div>
@@ -481,7 +482,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   <section class="section wrap" id="compare">
     <div class="section-head">
       <div>
-        <h2><span class="num">04</span>DevEx value vs. purchase value</h2>
+        <h2><span class="num">04</span> DevEx value vs. purchase value</h2>
         <p class="section-sub">Roblox sells Robux for roughly 2–3× what it pays creators for them. This table is the whole economy in one place.</p>
       </div>
     </div>
@@ -538,7 +539,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   <section class="section wrap" id="how">
     <div class="section-head">
       <div>
-        <h2><span class="num">05</span>How every number is calculated</h2>
+        <h2><span class="num">05</span> How every number is calculated</h2>
         <p class="section-sub">Every figure on this page comes from these four official numbers. Nothing is estimated from memory.</p>
       </div>
     </div>
@@ -567,7 +568,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   <section class="section wrap" id="faq">
     <div class="section-head">
       <div>
-        <h2><span class="num">06</span>Robux, DevEx and tax: FAQ</h2>
+        <h2><span class="num">06</span> Robux, DevEx and tax: FAQ</h2>
         <p class="section-sub">Short answers with the official number behind each one.</p>
       </div>
     </div>
