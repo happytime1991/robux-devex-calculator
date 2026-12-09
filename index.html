@@ -876,12 +876,12 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       setText("taxNet", rx(gross));
       setText("taxMainLabel", "Sale price");
       setText("taxNetNote", rx(v) + " ÷ 0.70 = " + num(exact, 2) + " R$ → list at " + rx(gross)
-        + " R$, which pays you " + rx(net) + " after the 30% fee");
+        + ", which pays you " + rx(net) + " after the 30% fee");
       var hintEl = document.getElementById("reverseHint");
       if (hintEl) hintEl.hidden = false;
       setText("reverseFormula", "Sale price = " + rx(v) + " ÷ 0.70 = " + rx(gross));
       setText("reverseHintNote", num(exact, 2) === num(gross, 0)
-        ? "List at exactly " + rx(gross) + " R$."
+        ? "No rounding needed — list at exactly " + rx(gross) + "."
         : "Round up to the nearest whole Robux: " + num(exact, 2) + " → " + rx(gross) + ".");
     }
     setText("taxFee", rx(fee));
