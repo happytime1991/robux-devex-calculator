@@ -352,3 +352,46 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
 .search-clear:hover{color:var(--text);background:rgba(255,255,255,.12)}
 .search-clear svg{width:13px;height:13px}
 .search-clear[hidden]{display:none}
+
+/* =========================================================
+   Wallet & ad fee, promo codes, templates (Dec 2026 build)
+   ========================================================= */
+
+/* download cards */
+.dl{display:grid;gap:14px;margin-top:16px}
+@media(min-width:780px){.dl{grid-template-columns:1fr 1fr}}
+.dl-card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px}
+.dl-card h3{font-size:16px;font-weight:750}
+.dl-card p{font-size:13px;color:#94a1b8;margin:0;line-height:1.5}
+.dl-card img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#0d1220}
+.dl-card img.blank{background:repeating-conic-gradient(#1b2334 0% 25%,#141b29 0% 50%) 50%/14px 14px}
+.dl-meta{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:11.5px;color:#8593ac}
+.dl-meta span{border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:rgba(255,255,255,.04)}
+.dl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn.sm{font-size:13px;padding:9px 14px}
+.btn.outline{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn.outline:hover{background:rgba(255,255,255,.07);filter:none}
+
+/* colour swatch in tables */
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid rgba(255,255,255,.28);vertical-align:-2px;margin-right:8px}
+td .copy{margin-left:8px;vertical-align:1px}
+td.mono{font-family:var(--mono);font-size:13px}
+th.center,td.center{text-align:center}
+
+/* promo code rows */
+.codes{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.code{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.code-main{min-width:0;flex:1 1 210px}
+.code-code{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.05em;color:var(--text);overflow-wrap:anywhere}
+.code-item{display:block;font-size:12.5px;color:#94a1b8;margin-top:2px;line-height:1.45}
+.code .copy.is-done{color:var(--mint);border-color:rgba(124,245,168,.4);background:rgba(124,245,168,.12)}
+.tag.live{background:var(--mint-dim);color:var(--mint);border:1px solid rgba(124,245,168,.3)}
+.tag.wait{background:rgba(255,196,107,.12);color:var(--amber);border:1px solid rgba(255,196,107,.3)}
+.tag.dead{background:rgba(255,255,255,.05);color:#8e9bb2;border:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;max-width:76ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;color:#c3cde0;font-size:14.5px;line-height:1.55}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:rgba(124,245,168,.14);border:1px solid rgba(124,245,168,.35);color:var(--mint);font-family:var(--mono);font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
+.steps b{color:var(--text)}
+
+/* keep [hidden] working on flex/block components */
+.field[hidden]{display:none}
