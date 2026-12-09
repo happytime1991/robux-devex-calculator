@@ -85,6 +85,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
             <label class="visually-hidden" for="musicSearch">Search music by title, artist or ID</label>
             <input id="musicSearch" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Try “phonk”, “sad violin”, “elevator” or an ID">
+            <button class="search-clear" id="musicClear" type="button" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
           </div>
           <p class="finder-count" id="musicCount" aria-live="polite">123 of 123 IDs</p>
         </div>
@@ -594,7 +597,7 @@
   <div class="trk-meta"><span class="trk-dur">4s</span><code class="trk-id">1282209285</code><button class="copy js-copy" type="button" data-id="1282209285" aria-label="Copy ID 1282209285"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
 </li>
         </ul>
-        <p class="empty" id="musicEmpty" hidden>No ID matches that search. Try a shorter word, or clear the genre filter — “piano”, “funk” and “wii” all return something.</p>
+        <p class="empty" id="musicEmpty" hidden>No ID matches that search. Try a shorter word, clear the search box, or pick All in the genre filters — “piano”, “funk” and “wii” all return something.</p>
         <p class="stamp" style="margin:0">Titles, artists and lengths are read from Roblox asset metadata, so a few names look like the uploader typed them. A <span class="srctag community">community</span> tag marks a player upload that is public today; a <span class="srctag roblox">Roblox</span> tag marks audio from the Roblox account itself.</p>
       </div>
     </section>
@@ -739,6 +742,7 @@
   var count = document.getElementById("musicCount");
   var empty = document.getElementById("musicEmpty");
   var filters = document.getElementById("musicFilters");
+  var clearBtn = document.getElementById("musicClear");
   var total = rows.length;
   var cat = "all";
 
@@ -755,6 +759,7 @@
     }
     count.textContent = shown + " of " + total + " IDs";
     empty.hidden = shown !== 0;
+    clearBtn.hidden = !input.value;
   }
 
   filters.addEventListener("click", function(e){
@@ -771,6 +776,7 @@
 
   input.addEventListener("input", apply);
   input.addEventListener("search", apply);
+  clearBtn.addEventListener("click", function(){ input.value = ""; apply(); input.focus(); });
   input.addEventListener("keydown", function(e){ if (e.key === "Escape") { input.value = ""; apply(); } });
 
   list.addEventListener("click", function(e){
