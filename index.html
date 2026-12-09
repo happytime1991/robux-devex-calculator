@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robux to USD Calculator: DevEx Rate, 30% Tax &amp; Payout (2026)</title>
+<meta name="description" content="Convert Robux to USD, KRW, EUR, JPY and GBP with the official $0.0038 DevEx rate. Free Roblox 30% marketplace tax calculator, reverse payout pricing and DevEx eligibility check for 30,000 Earned Robux.">
+<link rel="canonical" href="https://happytime1991.github.io/robux-devex-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0a0e18">
+<meta name="author" content="RobuxCalc">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RobuxCalc">
+<meta property="og:title" content="Robux to USD Calculator: DevEx Rate, 30% Tax &amp; Payout">
+<meta property="og:description" content="Official DevEx rate $0.0038 per Robux. Work out your cash-out value, the 30% marketplace fee, and how much you must sell to hit a target payout.">
+<meta property="og:url" content="https://happytime1991.github.io/robux-devex-calculator/">
+<meta property="og:image" content="https://happytime1991.github.io/robux-devex-calculator/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RobuxCalc — Robux to USD, DevEx rate and 30% marketplace fee calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robux to USD Calculator: DevEx Rate, 30% Tax &amp; Payout">
+<meta name="twitter:description" content="Official DevEx rate $0.0038 per Robux. Cash-out value, 30% marketplace fee, and reverse payout pricing in one page.">
+<meta name="twitter:image" content="https://happytime1991.github.io/robux-devex-calculator/assets/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e18'/%3E%3Cpath d='M20 16h15c7 0 12 4.6 12 11.2 0 4-1.8 7.1-4.9 8.8L48 48H38l-4.6-10H28v10h-8V16zm8 7v8h6.4c2.7 0 4.4-1.6 4.4-4s-1.7-4-4.4-4H28z' fill='%237cf5a8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e18'/%3E%3Cpath d='M20 16h15c7 0 12 4.6 12 11.2 0 4-1.8 7.1-4.9 8.8L48 48H38l-4.6-10H28v10h-8V16zm8 7v8h6.4c2.7 0 4.4-1.6 4.4-4s-1.7-4-4.4-4H28z' fill='%237cf5a8'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --bg:#080b13;
+  --bg-2:#0d1220;
+  --surface:#111827;
+  --surface-2:#151d2e;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#e9eef9;
+  --muted:#96a3bb;
+  --mint:#7cf5a8;
+  --mint-dim:rgba(124,245,168,.12);
+  --blue:#8ba7ff;
+  --amber:#ffc46b;
+  --danger:#ff8f8f;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 18px 50px -24px rgba(0,0,0,.9);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  font-size:16px;line-height:1.6;
+  background-image:radial-gradient(900px 500px at 12% -12%,rgba(124,245,168,.10),transparent 62%),
+                   radial-gradient(900px 500px at 88% -6%,rgba(139,167,255,.12),transparent 60%);
+  background-repeat:no-repeat;
+}
+img,svg{max-width:100%}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.18;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--mint);color:#04120a;padding:10px 16px;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(8,11,19,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;color:var(--text);font-size:17px;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:linear-gradient(150deg,rgba(124,245,168,.22),rgba(139,167,255,.16));border:1px solid var(--line-strong);display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--mint)}
+.brand span{color:var(--mint)}
+.head-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.head-nav::-webkit-scrollbar{display:none}
+.head-nav a{color:var(--muted);font-size:14px;font-weight:600;padding:8px 11px;border-radius:9px;white-space:nowrap}
+.head-nav a:hover{color:var(--text);background:rgba(255,255,255,.05);text-decoration:none}
+
+/* hero */
+.hero{padding:52px 0 8px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);background:var(--mint-dim);border:1px solid rgba(124,245,168,.24);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,5.4vw,50px);font-weight:850;margin:18px auto 14px;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.lede{color:var(--muted);font-size:clamp(15.5px,2.2vw,18px);max-width:64ch;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 0}
+.chip{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--muted)}
+.chip b{color:var(--text);font-weight:700;font-family:var(--mono);font-size:13px}
+.stamp{margin:18px 0 0;font-size:12.5px;color:#7c8aa3}
+
+/* ad slot */
+.ad-slot{margin:30px auto 0;max-width:970px;padding:0 20px;text-align:center}
+
+/* sections */
+.section{padding:40px 0 8px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.section h2{font-size:clamp(21px,3.2vw,29px);font-weight:800}
+.section h2 .num{color:var(--mint);font-family:var(--mono);font-size:.72em;margin-right:8px;vertical-align:2px}
+.section-sub{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:70ch}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.calc{display:grid;gap:22px}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:28px;align-items:start}}
+.calc-inputs{display:flex;flex-direction:column;gap:15px}
+.calc-out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.out-title{font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#7f8da6}
+
+/* segmented control */
+.seg{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px}
+.seg-btn{flex:1 1 auto;appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:650;padding:9px 8px;border-radius:9px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.seg-btn:hover{color:var(--text)}
+.seg-btn.is-active{background:linear-gradient(180deg,rgba(124,245,168,.20),rgba(124,245,168,.10));color:var(--mint);box-shadow:inset 0 0 0 1px rgba(124,245,168,.34)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+/* fields */
+.field{display:block}
+.field>span{display:block;font-size:13px;font-weight:650;color:#b6c2d6;margin-bottom:7px}
+.input-wrap{display:flex;align-items:center;background:#0a0f1b;border:1px solid var(--line-strong);border-radius:12px;padding:0 4px 0 14px;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba(124,245,168,.13)}
+.input-wrap input{flex:1 1 auto;min-width:0;background:transparent;border:0;color:var(--text);font:inherit;font-size:19px;font-weight:700;font-family:var(--mono);padding:12px 0;outline:none}
+.input-wrap input::placeholder{color:#4d5a71;font-weight:500}
+.input-wrap .unit{flex:0 0 auto;color:var(--muted);font-size:14px;font-weight:700;padding:0 10px;font-family:var(--mono)}
+select{appearance:none;width:100%;background:#0a0f1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2396a3bb' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line-strong);border-radius:12px;color:var(--text);font:inherit;font-size:15px;font-weight:600;padding:12px 40px 12px 14px;outline:none;cursor:pointer}
+select:focus-visible{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba(124,245,168,.13)}
+
+/* quick chips */
+.quick{display:flex;flex-wrap:wrap;gap:7px}
+.quick button{appearance:none;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#b6c2d6;font:inherit;font-size:12.5px;font-weight:650;font-family:var(--mono);padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.quick button:hover{background:rgba(124,245,168,.1);border-color:rgba(124,245,168,.35);color:var(--mint)}
+.quick button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+/* results */
+.result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px}
+.result .r-label{font-size:13px;font-weight:650;color:#b6c2d6}
+.result .r-value{font-family:var(--mono);font-size:19px;font-weight:800;color:var(--text);text-align:right;white-space:nowrap;letter-spacing:-.02em}
+.result .r-note{grid-column:1/-1;font-size:12px;color:#7f8da6;line-height:1.45}
+.result.is-main{background:linear-gradient(135deg,rgba(124,245,168,.14),rgba(139,167,255,.07));border-color:rgba(124,245,168,.34)}
+.result.is-main .r-value{color:var(--mint);font-size:clamp(24px,4.4vw,32px)}
+.result.is-alt{background:rgba(139,167,255,.07);border-color:rgba(139,167,255,.26)}
+.result.is-alt .r-value{color:var(--blue)}
+.result.is-warn{background:rgba(255,196,107,.08);border-color:rgba(255,196,107,.3)}
+.result.is-warn .r-value{color:var(--amber)}
+
+/* copy button */
+.copy{appearance:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#b6c2d6;font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s}
+.copy:hover{background:rgba(124,245,168,.12);color:var(--mint)}
+.copy:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.copy svg{width:13px;height:13px;flex:0 0 auto}
+
+/* badge */
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:750;padding:6px 12px;border-radius:999px;border:1px solid}
+.badge.ok{color:var(--mint);background:var(--mint-dim);border-color:rgba(124,245,168,.34)}
+.badge.mid{color:var(--amber);background:rgba(255,196,107,.1);border-color:rgba(255,196,107,.32)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 7px}
+
+/* progress */
+.progress{margin:4px 0 0}
+.progress-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;border:1px solid var(--line)}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width .35s ease}
+.progress-cap{display:flex;justify-content:space-between;font-size:11.5px;color:#7f8da6;margin-top:6px;font-family:var(--mono)}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+caption{text-align:left;padding:16px 18px 0;color:var(--muted);font-size:13px}
+th,td{padding:12px 18px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8593ac;font-weight:750;background:rgba(255,255,255,.03)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(255,255,255,.022)}
+td.num{font-family:var(--mono)}
+td.strong{color:var(--mint);font-weight:700}
+tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;border-top:1px solid var(--line);text-align:left}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.07);color:#b6c2d6}
+.tag.best{background:var(--mint-dim);color:var(--mint);border:1px solid rgba(124,245,168,.3)}
+
+/* notes / callouts */
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:rgba(139,167,255,.06);border:1px solid rgba(139,167,255,.22);border-radius:var(--radius-sm);padding:14px 16px;font-size:13.5px;color:#c3cde0;line-height:1.55}
+.note strong{color:var(--text)}
+.note .ico{font-size:15px;line-height:1.4;color:var(--blue)}
+
+/* prose */
+.prose{max-width:76ch}
+.prose h3{font-size:17px;font-weight:750;margin:22px 0 8px}
+.prose p{color:#c3cde0;font-size:15px;margin:0 0 10px}
+.prose ul{margin:0 0 12px;padding-left:20px;color:#c3cde0;font-size:15px}
+.prose li{margin-bottom:6px}
+.prose code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#dfe7f6;white-space:nowrap}
+
+/* faq */
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 16px;overflow:hidden}
+.faq details[open]{border-color:var(--line-strong);background:var(--surface-2)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:15.5px;padding:15px 30px 15px 0;position:relative;color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--mint);font-size:19px;font-weight:700;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{color:var(--mint)}
+.faq .a{padding:0 0 16px;color:#c3cde0;font-size:14.5px;line-height:1.65}
+.faq .a p{margin:0 0 8px}
+.faq .a p:last-child{margin:0}
+.faq .a code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+
+/* footer */
+.site-foot{margin-top:56px;border-top:1px solid var(--line);background:rgba(0,0,0,.25);padding:34px 0 44px}
+.foot-grid{display:grid;gap:26px}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.site-foot h4{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8593ac;margin:0 0 10px}
+.site-foot p,.site-foot li{color:#94a1b8;font-size:13.5px;line-height:1.6}
+.site-foot ul{list-style:none;margin:0;padding:0}
+.site-foot li{margin-bottom:6px}
+.site-foot a{color:#b6c2d6}
+.site-foot a:hover{color:var(--mint)}
+.foot-bottom{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:#6f7d94;font-size:12.5px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:560px){
+  .card{padding:18px 16px;border-radius:14px}
+  .result{padding:11px 12px}
+  .result.is-main .r-value{font-size:25px}
+  th,td{padding:11px 13px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./" aria-label="RobuxCalc home">
+      <span class="brand-mark" aria-hidden="true">R</span>Robux<span>Calc</span>
+    </a>
+    <nav class="head-nav" aria-label="Sections">
+      <a href="#converter">Converter</a>
+      <a href="#tax">30% Tax</a>
+      <a href="#devex">DevEx</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <span class="eyebrow">Official DevEx rate · Updated 10 Dec 2026</span>
+    <h1>Robux to USD Calculator <em>— DevEx, 30% Tax &amp; Payout</em></h1>
+    <p class="lede">Three calculators in one page: convert Robux to real money at the official rate, take the 30% marketplace fee off any sale price, and check whether you have hit the 30,000 Earned Robux payout minimum.</p>
+    <div class="chips" aria-label="Key rates">
+      <div class="chip">DevEx rate <b>$0.0038</b>/R$</div>
+      <div class="chip">30,000 R$ <b>= $114</b></div>
+      <div class="chip">Marketplace fee <b>30%</b></div>
+      <div class="chip">Payout minimum <b>30,000 R$</b></div>
+    </div>
+    <p class="stamp">Rates checked against Roblox documentation on 10 December 2026 · Currencies: USD, KRW, EUR, JPY, GBP</p>
+  </section>
+
+  <div class="wrap ad-slot" aria-hidden="true"><!-- AdSense Slot: leaderboard under the hero (paste the responsive ad unit here) --></div>
+
+  <!-- ============ 1. CONVERTER ============ -->
+  <section class="section wrap" id="converter">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">01</span>Robux ⇄ Money Converter</h2>
+        <p class="section-sub">The same Robux is worth very different amounts depending on whether you are cashing out as a creator or buying them as a player.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="calc">
+        <div class="calc-inputs">
+          <div class="seg" role="group" aria-label="Conversion direction">
+            <button class="seg-btn is-active" type="button" data-conv-mode="r2m" aria-pressed="true">Robux → money</button>
+            <button class="seg-btn" type="button" data-conv-mode="m2r" aria-pressed="false">Money → Robux</button>
+          </div>
+          <label class="field">
+            <span id="convLabel">Robux amount</span>
+            <div class="input-wrap">
+              <input id="convAmount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30,000" aria-describedby="convHint">
+              <span class="unit" id="convUnit">R$</span>
+            </div>
+          </label>
+          <div class="quick" id="convQuick" aria-label="Quick amounts">
+            <button type="button" data-amount="100">100</button>
+            <button type="button" data-amount="1000">1,000</button>
+            <button type="button" data-amount="10000">10,000</button>
+            <button type="button" data-amount="30000">30,000</button>
+            <button type="button" data-amount="100000">100,000</button>
+            <button type="button" data-amount="1000000">1M</button>
+          </div>
+          <label class="field">
+            <span>Display currency</span>
+            <select id="curSel">
+              <option value="USD">USD — US dollar</option>
+              <option value="KRW">KRW — Korean won</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="JPY">JPY — Japanese yen</option>
+              <option value="GBP">GBP — Pound sterling</option>
+            </select>
+          </label>
+          <p class="stamp" id="fxNote" style="margin:0">Exchange rates: ECB reference rates, 9 Dec 2026.</p>
+        </div>
+
+        <div class="calc-out" aria-live="polite">
+          <div class="out-head">
+            <span class="out-title" id="convOutTitle">Creator cash-out value</span>
+            <button class="copy" type="button" data-copy="conv">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="result is-main">
+            <span class="r-label">DevEx standard rate</span>
+            <span class="r-value" id="convDevex">$114.00</span>
+            <span class="r-note" id="convDevexNote">at $0.0038 per Earned Robux (Roblox DevEx, since 5 Sep 2025)</span>
+          </div>
+          <div class="result is-alt">
+            <span class="r-label">DevEx US 18+ rate</span>
+            <span class="r-value" id="convUs18">$162.00</span>
+            <span class="r-note">Only for eligible in-experience spend by US players age-verified 18+, at $0.0054/R$ (since 8 Jun 2026)</span>
+          </div>
+          <div class="result">
+            <span class="r-label">Purchase value (best pack)</span>
+            <span class="r-value" id="convBuy">$249.99</span>
+            <span class="r-note" id="convBuyNote">What this many Robux would cost to buy at the best US web price, 24,000 R$ for $199.99</span>
+          </div>
+          <p class="stamp" style="margin:2px 0 0" id="convFootnote">Cashing out requires DevEx eligibility and a 30,000 Earned Robux minimum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. TAX ============ -->
+  <section class="section wrap" id="tax">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">02</span>Roblox 30% Marketplace Tax Calculator</h2>
+        <p class="section-sub">Roblox keeps 30% of every in-experience sale (game passes, developer products, subscriptions, private servers). Creators receive 70%.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="calc">
+        <div class="calc-inputs">
+          <div class="seg" role="group" aria-label="Tax calculation direction">
+            <button class="seg-btn is-active" type="button" data-tax-mode="forward" aria-pressed="true">Sale price → payout</button>
+            <button class="seg-btn" type="button" data-tax-mode="reverse" aria-pressed="false">Payout → sale price</button>
+          </div>
+          <label class="field">
+            <span id="taxLabel">Item sale price</span>
+            <div class="input-wrap">
+              <input id="taxAmount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000">
+              <span class="unit">R$</span>
+            </div>
+          </label>
+          <div class="quick" id="taxQuick" aria-label="Quick amounts">
+            <button type="button" data-amount="100">100</button>
+            <button type="button" data-amount="500">500</button>
+            <button type="button" data-amount="1000">1,000</button>
+            <button type="button" data-amount="5000">5,000</button>
+            <button type="button" data-amount="30000">30,000</button>
+          </div>
+          <div class="result is-warn" style="gap:8px">
+            <span class="r-label" style="grid-column:1/-1">Reverse formula</span>
+            <span class="r-value" style="grid-column:1/-1;text-align:left;color:var(--amber);font-size:14.5px">Sale price = Payout ÷ 0.70</span>
+            <span class="r-note">To net 700 R$, list the item at 1,000 R$. Round up to the nearest whole Robux.</span>
+          </div>
+        </div>
+
+        <div class="calc-out" aria-live="polite">
+          <div class="out-head">
+            <span class="out-title" id="taxOutTitle">Your payout</span>
+            <button class="copy" type="button" data-copy="tax">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="result is-main">
+            <span class="r-label" id="taxMainLabel">You receive (70%)</span>
+            <span class="r-value" id="taxNet">700 R$</span>
+            <span class="r-note" id="taxNetNote">Your Robux after Roblox's 30% marketplace fee</span>
+          </div>
+          <div class="result">
+            <span class="r-label" id="taxGrossLabel">Roblox keeps (30%)</span>
+            <span class="r-value" id="taxFee">300 R$</span>
+            <span class="r-note" id="taxFeeNote">Platform / marketplace fee on an in-experience sale</span>
+          </div>
+          <div class="result">
+            <span class="r-label">Cash value of your share</span>
+            <span class="r-value" id="taxCash">$2.66</span>
+            <span class="r-note" id="taxCashNote">At the DevEx standard rate of $0.0038 per Earned Robux</span>
+          </div>
+          <div class="result">
+            <span class="r-label">Buyer paid roughly</span>
+            <span class="r-value" id="taxBuyer">$8.33</span>
+            <span class="r-note" id="taxBuyerNote">Your payout is about 32% of what the player spent — the rest is the platform fee, payment fees and the gap between the buy and cash-out rates.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:12px;font-size:13px">
+      Avatar items sold on the Marketplace split differently: creator 30%, seller 40%, Roblox 30%. Sell in your own experience and you collect both shares — 70%.
+    </p>
+  </section>
+
+  <!-- ============ 3. DEVEX ============ -->
+  <section class="section wrap" id="devex">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">03</span>DevEx Payout &amp; Eligibility Estimator</h2>
+        <p class="section-sub">DevEx pays out only <strong>Earned Robux</strong> — not Robux you bought, were gifted, or received as a membership stipend — and only once you hold at least 30,000 of them.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="calc">
+        <div class="calc-inputs">
+          <label class="field">
+            <span>Your Earned Robux balance</span>
+            <div class="input-wrap">
+              <input id="dxAmount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30,000">
+              <span class="unit">R$</span>
+            </div>
+          </label>
+          <div class="quick" id="dxQuick" aria-label="Quick amounts">
+            <button type="button" data-amount="10000">10,000</button>
+            <button type="button" data-amount="30000">30,000</button>
+            <button type="button" data-amount="100000">100,000</button>
+            <button type="button" data-amount="1000000">1M</button>
+          </div>
+          <label class="field">
+            <span>Target cash-out (optional)</span>
+            <div class="input-wrap">
+              <input id="dxGoal" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000">
+              <span class="unit" id="dxGoalUnit">USD</span>
+            </div>
+          </label>
+          <p class="stamp" style="margin:0">The 30,000 minimum applies to every cash-out, not just your first.</p>
+        </div>
+
+        <div class="calc-out" aria-live="polite">
+          <div class="out-head">
+            <span class="out-title">Eligibility &amp; payout</span>
+            <button class="copy" type="button" data-copy="devex">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="result" style="grid-template-columns:1fr">
+            <span class="r-label">Status</span>
+            <span id="dxBadge" class="badge ok"><span class="dot"></span>Eligible to cash out</span>
+            <span class="r-note" id="dxBadgeNote">You meet the 30,000 Earned Robux minimum.</span>
+          </div>
+          <div class="result is-main">
+            <span class="r-label">Estimated payout</span>
+            <span class="r-value" id="dxPayout">$114.00</span>
+            <span class="r-note" id="dxPayoutNote">30,000 R$ × $0.0038 · before tax withholding and bank/payment fees</span>
+          </div>
+          <div class="result is-alt">
+            <span class="r-label">If all of it qualified for the US 18+ rate</span>
+            <span class="r-value" id="dxUs18">$162.00</span>
+            <span class="r-note">Upper bound only: the $0.0054 rate applies solely to eligible in-experience spend by age-verified US 18+ players.</span>
+          </div>
+          <div class="progress">
+            <div class="progress-bar"><div class="progress-fill" id="dxBar"></div></div>
+            <div class="progress-cap"><span>0</span><span>30,000 R$ minimum</span></div>
+          </div>
+          <div class="result">
+            <span class="r-label">Robux needed for your target</span>
+            <span class="r-value" id="dxRequired">263,158 R$</span>
+            <span class="r-note" id="dxRequiredNote">$1,000 ÷ $0.0038 per Earned Robux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap ad-slot" aria-hidden="true"><!-- AdSense Slot: in-article, between calculators and the comparison tables --></div>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="section wrap" id="compare">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">04</span>DevEx value vs. purchase value</h2>
+        <p class="section-sub">Roblox sells Robux for roughly 2–3× what it pays creators for them. This table is the whole economy in one place.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="compareTable">
+        <caption>US list prices on roblox.com and the official DevEx rate, December 2026. In USD.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Robux</th>
+            <th scope="col">Creator cash-out (DevEx $0.0038)</th>
+            <th scope="col">Cost to buy (web pack price)</th>
+            <th scope="col">Buy-to-cash multiple</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>270 R$</td><td class="num">$1.03</td><td class="num">$2.99</td><td class="num">2.9×</td></tr>
+          <tr><td>1,000 R$</td><td class="num">$3.80</td><td class="num">$9.99</td><td class="num">2.6×</td></tr>
+          <tr><td>10,000 R$</td><td class="num">$38.00</td><td class="num">$99.99</td><td class="num">2.6×</td></tr>
+          <tr><td>30,000 R$</td><td class="num strong">$114.00</td><td class="num">$249.99</td><td class="num">2.2×</td></tr>
+          <tr><td>100,000 R$</td><td class="num">$380.00</td><td class="num">$833.29</td><td class="num">2.2×</td></tr>
+          <tr><td>1,000,000 R$</td><td class="num">$3,800.00</td><td class="num">$8,332.92</td><td class="num">2.2×</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4">Cash-out values use the standard $0.0038 rate. Purchase values use the cheapest US web pack that covers that quantity — 270 R$ for $2.99 at the small end, 24,000 R$ for $199.99 ($0.00833/R$) from 24,000 Robux up. Smaller packs cost as much as $0.01107 per Robux, which widens the gap.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <caption>Current Roblox pack prices (US, roblox.com) and the effective price of 1,000 Robux.</caption>
+        <thead>
+          <tr><th scope="col">Pack</th><th scope="col">Price</th><th scope="col">Per 1,000 R$</th><th scope="col">Per Robux</th><th scope="col">Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>270 R$</td><td class="num">$2.99</td><td class="num">$11.07</td><td class="num">$0.011074</td><td>Smallest web pack</td></tr>
+          <tr><td>500 R$</td><td class="num">$4.99</td><td class="num">$9.98</td><td class="num">$0.009980</td><td></td></tr>
+          <tr><td>1,000 R$</td><td class="num">$9.99</td><td class="num">$9.99</td><td class="num">$0.009990</td><td></td></tr>
+          <tr><td>1,500 R$</td><td class="num">$14.99</td><td class="num">$9.99</td><td class="num">$0.009993</td><td></td></tr>
+          <tr><td>2,000 R$</td><td class="num">$19.99</td><td class="num">$10.00</td><td class="num">$0.009995</td><td></td></tr>
+          <tr><td>3,625 R$</td><td class="num">$34.99</td><td class="num">$9.65</td><td class="num">$0.009653</td><td></td></tr>
+          <tr><td>5,250 R$</td><td class="num">$49.99</td><td class="num">$9.52</td><td class="num">$0.009522</td><td></td></tr>
+          <tr><td>11,000 R$</td><td class="num">$99.99</td><td class="num">$9.09</td><td class="num">$0.009090</td><td></td></tr>
+          <tr><td>24,000 R$</td><td class="num">$199.99</td><td class="num strong">$8.33</td><td class="num strong">$0.008333</td><td><span class="tag best">Best value</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="5">Buying in the iOS, Android or Xbox app gives fewer Robux for the same price (e.g. 400 R$ for $4.99 instead of 500 R$). Local currency prices are set by region and differ from a straight FX conversion.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section wrap" id="how">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">05</span>How every number is calculated</h2>
+        <p class="section-sub">Every figure on this page comes from these four official numbers. Nothing is estimated from memory.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="prose">
+        <h3>1. Creator cash-out (DevEx standard rate)</h3>
+        <p><code>USD = Earned Robux × 0.0038</code>. Roblox raised the rate by 8.5% from $0.0035 to $0.0038 on 5 September 2025 for all Earned Robux earned from that date. Old balances still cash out at $0.0035.</p>
+        <h3>2. US 18+ exchange rate</h3>
+        <p><code>USD = eligible Robux × 0.0054</code>. Effective 8 June 2026, this higher rate applies only to purchases of developer products, passes, subscriptions and private servers made by US players who verified they are 18 or older through facial age estimation or government ID. It is not available for all of a creator's income.</p>
+        <h3>3. 30% marketplace fee</h3>
+        <p><code>Your Robux = Sale price × 0.70</code> and <code>Sale price = Your Robux ÷ 0.70</code>. Roblox calls this its marketplace fee; it applies to in-experience sales of game passes, developer products, subscriptions and private servers.</p>
+        <h3>4. Buying Robux</h3>
+        <p><code>Cost per Robux = pack price ÷ pack size</code>. The US web store sells 270–24,000 Robux packs, and the largest pack is the cheapest per Robux at about $0.0083.</p>
+        <h3>Currency display</h3>
+        <p>Payouts are always calculated in USD at the official rate, then converted for display at reference exchange rates (ECB, updated when the page loads). Roblox's own regional prices are set separately — treat non-USD figures as an estimate of value, not a quote.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <span class="ico" aria-hidden="true">i</span>
+      <span><strong>Eligibility checklist for DevEx:</strong> 13 or older · at least 30,000 Earned Robux · verified email · a DevEx portal account · a W-9 (US) or W-8 (non-US) tax form on file · full compliance with the Roblox Terms of Use. First-time payouts typically take about 10 business days to process and returning ones about 5, before bank transfer time.</span>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section wrap" id="faq">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">06</span>Robux, DevEx and tax: FAQ</h2>
+        <p class="section-sub">Short answers with the official number behind each one.</p>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How much is 1 Robux in USD?</summary>
+        <div class="a">
+          <p>It depends on the direction. A creator cashing out earns <strong>$0.0038 per Earned Robux</strong> at the standard DevEx rate, so 1,000 Robux is $3.80 and 30,000 Robux is $114.</p>
+          <p>A player buying Robux pays about <strong>$0.0083–$0.0111 per Robux</strong> depending on pack size — the 24,000 R$ pack costs $199.99, while the 270 R$ pack costs $2.99.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How much is 30,000 Robux in cash?</summary>
+        <div class="a">
+          <p><strong>$114</strong> at the standard DevEx rate of $0.0038, which is the minimum cash-out. If all of it came from eligible US 18+ in-experience spend at $0.0054, the same 30,000 Robux would be <strong>$162</strong>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What is the minimum Robux to cash out through DevEx?</summary>
+        <div class="a">
+          <p><strong>30,000 Earned Robux</strong>, and it applies to every cash-out, not only the first. You also need to be 13 or older, have a verified email, a DevEx portal account and a W-9 or W-8 tax form on file.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does Roblox really take 30%?</summary>
+        <div class="a">
+          <p>Yes. For in-experience sales — game passes, developer products, subscriptions, private servers — Roblox keeps <strong>30%</strong> as its marketplace fee and the creator receives <strong>70%</strong> of the Robux spent.</p>
+          <p>Avatar items on the Marketplace are different: the creator gets 30%, the seller 40% and Roblox 30%. If you are both the creator and the seller (selling inside your own experience) you collect 70%.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How much do I receive for a 100 Robux game pass?</summary>
+        <div class="a">
+          <p><strong>70 Robux</strong>. After the 30% fee those 70 Robux are worth <strong>$0.266</strong> at the standard DevEx rate. A player who bought Robux in a large pack paid roughly $0.83 for the 100 Robux.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What should I price an item at to receive a certain amount?</summary>
+        <div class="a">
+          <p>Divide your target by 0.70. To net 700 Robux, list at 1,000 Robux; to net 2,000 Robux, list at about 2,858 Robux (2,857.14 rounded up). The reverse tab of the 30% calculator does this for any number.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I cash out Robux I bought or was given?</summary>
+        <div class="a">
+          <p>No. DevEx exchanges only <strong>Earned Robux</strong>: revenue from sales in your experiences, avatar items, paid access, private servers, Creator Store items and Creator Rewards. Robux from purchases, subscriptions or membership stipends, gifts, trades, gift cards and Robux transfers cannot be cashed out.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do UGC creators pay the same 30% fee?</summary>
+        <div class="a">
+          <p>Not exactly. Marketplace sales split 30% to the creator, 40% to the seller and 30% to Roblox, and a game that hosts the sale takes the seller's 40% if it is not yours. Marketplace prices also use a progressive revenue share: the further above the asset type's price floor you price, the larger your creator share, reaching the full 70% at about 6× the floor. In-experience sales always pay the flat 70%.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How long does a DevEx payout take?</summary>
+        <div class="a">
+          <p>Roblox estimates about <strong>10 business days</strong> for a first payout and about <strong>5 business days</strong> for returning participants, before the time your bank or payment provider takes. Requests are not processed on weekends or holidays.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Are the DevEx rates and prices on this page current?</summary>
+        <div class="a">
+          <p>Yes, as of <strong>10 December 2026</strong>. The $0.0038 rate has been in force since 5 September 2025, the US 18+ rate of $0.0054 since 8 June 2026, and the pack prices are the current US list on roblox.com. Roblox can change all three, so the number on your cash-out screen is the one that counts.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is this calculator affiliated with Roblox?</summary>
+        <div class="a">
+          <p>No. It is an independent tool that applies Roblox's published rates. Roblox, Robux and DevEx are trademarks of Roblox Corporation.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h4>About</h4>
+      <p>RobuxCalc is a free, ad-supported calculator for Roblox creators and players. It runs entirely in your browser — nothing you type is sent anywhere or stored.</p>
+      <p style="margin-top:10px">Not affiliated with, endorsed by, or sponsored by Roblox Corporation.</p>
+    </div>
+    <div>
+      <h4>Official sources</h4>
+      <ul>
+        <li><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow noopener" target="_blank">DevEx program &amp; exchange rates</a></li>
+        <li><a href="https://en.help.roblox.com/hc/en-us/articles/13061189551124-Developer-Exchange-Help-and-Information-Page" rel="nofollow noopener" target="_blank">DevEx help page</a></li>
+        <li><a href="https://create.roblox.com/docs/marketplace/marketplace-fees-and-commissions" rel="nofollow noopener" target="_blank">Marketplace fees &amp; commissions</a></li>
+        <li><a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" rel="nofollow noopener" target="_blank">US 18+ exchange rate</a></li>
+        <li><a href="https://www.roblox.com/upgrades/robux" rel="nofollow noopener" target="_blank">Robux pack prices</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>On this page</h4>
+      <ul>
+        <li><a href="#converter">Robux to USD converter</a></li>
+        <li><a href="#tax">30% marketplace tax</a></li>
+        <li><a href="#devex">DevEx eligibility</a></li>
+        <li><a href="#compare">DevEx vs. purchase value</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 RobuxCalc · Rates verified 10 December 2026</span>
+    <span>Currency data: European Central Bank reference rates</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- constants (official, verified 2026-12-10) ---------- */
+  var DEVEX = 0.0038;        // Roblox DevEx standard rate, since 2025-09-05
+  var DEVEX_OLD = 0.0035;    // rate for Earned Robux from before 2025-09-05
+  var DEVEX_US18 = 0.0054;   // US 18+ rate, since 2026-06-08
+  var MIN_EARNED = 30000;    // DevEx minimum
+  var FEE = 0.30;            // marketplace fee
+
+  // US web pack prices on roblox.com (December 2026)
+  var PACKS = [
+    {r:270,p:2.99},{r:500,p:4.99},{r:1000,p:9.99},{r:1500,p:14.99},{r:2000,p:19.99},
+    {r:3625,p:34.99},{r:5250,p:49.99},{r:11000,p:99.99},{r:24000,p:199.99}
+  ];
+  var BEST_PACK = PACKS[PACKS.length-1];
+  var BEST_RATE = BEST_PACK.p / BEST_PACK.r;          // 0.0083329…
+  var WORST_RATE = PACKS[0].p / PACKS[0].r;            // 0.0110740…
+
+  /* ---------- currency ---------- */
+  var FX_FALLBACK = {USD:1, KRW:1319.41, EUR:0.91912, JPY:161.19, GBP:0.76645};
+  var FX = Object.assign({}, FX_FALLBACK);
+  var fxDate = "9 Dec 2026";
+  var cur = "USD";
+  var ZERO_DEC = {KRW:true, JPY:true};
+
+  function toCur(usd){ return usd * (FX[cur] || 1); }
+
+  function money(usd, opts){
+    opts = opts || {};
+    var v = toCur(usd);
+    var decimals;
+    if (ZERO_DEC[cur]) {
+      decimals = Math.abs(v) < 100 ? 2 : 0;
+    } else {
+      decimals = Math.abs(v) < 1 ? 4 : 2;
+    }
+    if (opts.decimals !== undefined) decimals = opts.decimals;
+    try {
+      return new Intl.NumberFormat("en-US", {
+        style:"currency", currency:cur,
+        minimumFractionDigits:decimals, maximumFractionDigits:decimals
+      }).format(v);
+    } catch(e){
+      return (cur === "USD" ? "$" : "") + v.toFixed(decimals) + " " + cur;
+    }
+  }
+
+  function rx(n){
+    n = Math.round(n);
+    return n.toLocaleString("en-US") + " R$";
+  }
+  function num(n, d){
+    return n.toLocaleString("en-US", {maximumFractionDigits: d === undefined ? 2 : d});
+  }
+  function parseVal(el){
+    var raw = (el.value || "").replace(/[^0-9.]/g, "");
+    var n = parseFloat(raw);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+  function setText(id, txt){
+    var el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  }
+
+  /* ---------- state ---------- */
+  var convMode = "r2m";
+  var taxMode = "forward";
+  var lastConv = "";
+  var lastTax = "";
+  var lastDx = "";
+
+  /* ---------- 1. converter ---------- */
+  var convAmount = document.getElementById("convAmount");
+  var convLabel = document.getElementById("convLabel");
+  var convUnit = document.getElementById("convUnit");
+  var convOutTitle = document.getElementById("convOutTitle");
+  var convQuick = document.getElementById("convQuick");
+
+  function renderConverter(){
+    var v = parseVal(convAmount);
+
+    if (convMode === "r2m") {
+      var devexUsd = v * DEVEX;
+      var us18Usd = v * DEVEX_US18;
+      var buyUsd = v * BEST_RATE;
+
+      setText("convDevex", money(devexUsd));
+      setText("convUs18", money(us18Usd));
+      setText("convBuy", money(buyUsd));
+      setText("convDevexNote", "at $0.0038 per Earned Robux · " + rx(v) + " × $0.0038 (since 5 Sep 2025)");
+      setText("convBuyNote", "What " + rx(v) + " costs to buy at the best US web price — 24,000 R$ for $199.99 ($0.00833 per Robux)");
+      setText("convFootnote", "Small packs cost up to $0.0111 per Robux, which would make the purchase value about " + money(v * WORST_RATE) + ".");
+
+      lastConv = "Robux conversion — " + rx(v) + "\n"
+        + "DevEx standard ($0.0038): " + money(devexUsd) + "\n"
+        + "DevEx US 18+ ($0.0054): " + money(us18Usd) + "\n"
+        + "Purchase value, best pack: " + money(buyUsd) + "\n"
+        + "Source: Roblox DevEx & Robux pack prices, Dec 2026";
+    } else {
+      // money in selected currency -> Robux
+      var usd = (FX[cur] ? v / FX[cur] : v);
+      var needDevex = usd / DEVEX;
+      var needUs18 = usd / DEVEX_US18;
+      var canBuy = usd / BEST_RATE;
+
+      setText("convDevex", rx(Math.ceil(needDevex)));
+      setText("convDevexNote", "Earned Robux you must cash out to receive " + money(usd) + " at $0.0038, and you need at least 30,000 in the account");
+      setText("convUs18", rx(Math.ceil(needUs18)));
+      setText("convBuy", rx(Math.floor(canBuy)));
+      setText("convBuyNote", "Robux you can buy for " + money(usd) + " at the best US web pack price ($0.00833 per Robux)");
+      setText("convFootnote", "DevEx only pays out Earned Robux — Robux you bought with that money cannot be cashed back out.");
+
+      lastConv = "Money to Robux — " + money(usd) + "\n"
+        + "Earned Robux needed at DevEx $0.0038: " + rx(Math.ceil(needDevex)) + "\n"
+        + "Earned Robux at US 18+ $0.0054: " + rx(Math.ceil(needUs18)) + "\n"
+        + "Robux buyable for that amount: " + rx(Math.floor(canBuy));
+    }
+  }
+
+  convAmount.addEventListener("input", renderConverter);
+  convAmount.addEventListener("blur", function(){
+    var v = parseVal(convAmount);
+    convAmount.value = convMode === "r2m"
+      ? num(v, 0)
+      : num(v, ZERO_DEC[cur] ? 0 : 2);
+    renderConverter();
+  });
+
+  document.querySelectorAll("[data-conv-mode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      convMode = btn.getAttribute("data-conv-mode");
+      document.querySelectorAll("[data-conv-mode]").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var isR2M = convMode === "r2m";
+      convLabel.textContent = isR2M ? "Robux amount" : "Cash amount";
+      convUnit.textContent = isR2M ? "R$" : cur;
+      convOutTitle.textContent = isR2M ? "Creator cash-out value" : "Robux you need";
+      convAmount.value = isR2M ? "30,000" : (cur === "USD" ? "100" : "100");
+      convQuick.hidden = !isR2M;
+      renderConverter();
+    });
+  });
+
+  convQuick.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-amount]");
+    if (!b) return;
+    convAmount.value = num(parseFloat(b.getAttribute("data-amount")), 0);
+    renderConverter();
+  });
+
+  /* ---------- 2. tax ---------- */
+  var taxAmount = document.getElementById("taxAmount");
+  var taxLabel = document.getElementById("taxLabel");
+  var taxOutTitle = document.getElementById("taxOutTitle");
+  var taxMainLabel = document.getElementById("taxMainLabel");
+  var taxGrossLabel = document.getElementById("taxGrossLabel");
+  var taxQuick = document.getElementById("taxQuick");
+
+  function renderTax(){
+    var v = parseVal(taxAmount);
+    var gross, net;
+
+    if (taxMode === "forward") {
+      gross = v;
+      net = gross * (1 - FEE);
+    } else {
+      net = v;
+      gross = net / (1 - FEE);
+    }
+
+    var fee = gross - net;
+    var cashUsd = net * DEVEX;
+    var buyerUsd = gross * BEST_RATE;
+    var share = buyerUsd > 0 ? (cashUsd / buyerUsd) * 100 : 0;
+
+    setText("taxNet", rx(net));
+    setText("taxFee", rx(fee));
+    setText("taxCash", money(cashUsd));
+    setText("taxBuyer", money(buyerUsd));
+    setText("taxNetNote", taxMode === "forward"
+      ? "Sale price " + rx(gross) + " × 70% after Roblox's 30% marketplace fee"
+      : "The payout you asked for, after Roblox's 30% marketplace fee");
+    setText("taxFeeNote", taxMode === "forward"
+      ? "30% of " + rx(gross) + " — Roblox's platform / marketplace fee"
+      : "Roblox's 30% cut of the " + rx(gross) + " sale");
+    setText("taxCashNote", "Your " + rx(net) + " × $0.0038 per Earned Robux (DevEx standard rate)");
+    setText("taxBuyerNote", "Your payout is about " + share.toFixed(0) + "% of what the player spent. The rest is the 30% platform fee, payment processing and the gap between the buy and cash-out rates.");
+
+    lastTax = "Marketplace payout — " + (taxMode === "forward" ? "sale price " + rx(gross) : "target payout " + rx(net)) + "\n"
+      + (taxMode === "forward" ? "Sale price: " + rx(gross) + "\n" : "Required sale price: " + rx(gross) + "\n")
+      + "Roblox fee (30%): " + rx(fee) + "\n"
+      + "You receive (70%): " + rx(net) + "\n"
+      + "Cash value at DevEx: " + money(cashUsd);
+  }
+
+  taxAmount.addEventListener("input", renderTax);
+  taxAmount.addEventListener("blur", function(){
+    taxAmount.value = num(parseVal(taxAmount), 0);
+    renderTax();
+  });
+
+  document.querySelectorAll("[data-tax-mode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      taxMode = btn.getAttribute("data-tax-mode");
+      document.querySelectorAll("[data-tax-mode]").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var fwd = taxMode === "forward";
+      taxLabel.textContent = fwd ? "Item sale price" : "Desired payout";
+      taxOutTitle.textContent = fwd ? "Your payout" : "Price to list at";
+      taxMainLabel.textContent = fwd ? "You receive (70%)" : "Payout you will net";
+      taxGrossLabel.textContent = fwd ? "Roblox keeps (30%)" : "Roblox's 30% cut";
+      taxAmount.value = fwd ? "1,000" : "700";
+      renderTax();
+    });
+  });
+
+  taxQuick.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-amount]");
+    if (!b) return;
+    taxAmount.value = num(parseFloat(b.getAttribute("data-amount")), 0);
+    renderTax();
+  });
+
+  /* ---------- 3. devex ---------- */
+  var dxAmount = document.getElementById("dxAmount");
+  var dxGoal = document.getElementById("dxGoal");
+  var dxQuick = document.getElementById("dxQuick");
+
+  function renderDevex(){
+    var v = parseVal(dxAmount);
+    var goal = parseVal(dxGoal);
+    var goalUsd = FX[cur] ? goal / FX[cur] : goal;
+    var eligible = v >= MIN_EARNED;
+    var badge = document.getElementById("dxBadge");
+    var pct = Math.min(100, (v / MIN_EARNED) * 100);
+
+    badge.className = "badge " + (eligible ? "ok" : "mid");
+    badge.innerHTML = '<span class="dot"></span>' + (eligible ? "Eligible to cash out" : "Below the minimum");
+    setText("dxBadgeNote", eligible
+      ? "You hold at least 30,000 Earned Robux and can submit a DevEx request."
+      : "You need " + rx(MIN_EARNED - v) + " more Earned Robux before you can submit a DevEx request.");
+    setText("dxPayout", money(v * DEVEX));
+    setText("dxPayoutNote", rx(v) + " × $0.0038" + (eligible ? " · before tax withholding and bank/payment fees" : " · shown for reference, not payable yet"));
+    setText("dxUs18", money(v * DEVEX_US18));
+    setText("dxRequired", rx(Math.ceil(goalUsd / DEVEX)));
+    var payouts = Math.round(goalUsd / (MIN_EARNED * DEVEX));
+    setText("dxRequiredNote", money(goalUsd) + " ÷ $0.0038 per Earned Robux" + (payouts >= 2 ? " — about " + num(payouts, 0) + " cash-outs at the 30,000 minimum" : ""));
+
+    document.getElementById("dxBar").style.width = pct + "%";
+
+    lastDx = "DevEx estimate — " + rx(v) + " Earned Robux\n"
+      + "Status: " + (eligible ? "eligible (30,000 minimum met)" : "below minimum, need " + rx(MIN_EARNED - v) + " more") + "\n"
+      + "Payout at $0.0038: " + money(v * DEVEX) + "\n"
+      + "Upper bound at US 18+ $0.0054: " + money(v * DEVEX_US18) + "\n"
+      + "Robux needed for " + money(goalUsd) + ": " + rx(Math.ceil(goalUsd / DEVEX));
+  }
+
+  dxAmount.addEventListener("input", renderDevex);
+  dxAmount.addEventListener("blur", function(){
+    dxAmount.value = num(parseVal(dxAmount), 0);
+    renderDevex();
+  });
+  dxGoal.addEventListener("input", renderDevex);
+  dxGoal.addEventListener("blur", function(){
+    dxGoal.value = num(parseVal(dxGoal), ZERO_DEC[cur] ? 0 : 2);
+    renderDevex();
+  });
+  dxQuick.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-amount]");
+    if (!b) return;
+    dxAmount.value = num(parseFloat(b.getAttribute("data-amount")), 0);
+    renderDevex();
+  });
+
+  /* ---------- currency switch ---------- */
+  var curSel = document.getElementById("curSel");
+  curSel.addEventListener("change", function(){
+    cur = curSel.value;
+    var unit = document.getElementById("dxGoalUnit");
+    if (unit) unit.textContent = cur;
+    if (convMode === "m2r") convUnit.textContent = cur;
+    renderConverter();
+    renderTax();
+    renderDevex();
+  });
+
+  /* ---------- copy ---------- */
+  function flash(btn, msg){
+    var original = btn.getAttribute("data-label") || btn.textContent.trim();
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", original);
+    btn.textContent = msg;
+    setTimeout(function(){ btn.textContent = btn.getAttribute("data-label"); }, 1400);
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); resolve(); } catch(err){ reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var which = btn.getAttribute("data-copy");
+      var text = which === "conv" ? lastConv : which === "tax" ? lastTax : lastDx;
+      copyText(text).then(function(){ flash(btn, "Copied"); }).catch(function(){ flash(btn, "Press Ctrl+C"); });
+    });
+  });
+
+  /* ---------- live FX (optional, silent on failure) ---------- */
+  function fetchFx(){
+    if (!window.fetch) return;
+    fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW,EUR,JPY,GBP")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data || !data.rates) return;
+        var ok = true;
+        ["KRW","EUR","JPY","GBP"].forEach(function(c){
+          var v = data.rates[c];
+          if (!v || v <= 0 || Math.abs(v - FX_FALLBACK[c]) / FX_FALLBACK[c] > 0.25) ok = false;
+          else FX[c] = v;
+        });
+        if (!ok) { FX = Object.assign({}, FX_FALLBACK); return; }
+        if (data.date) {
+          var d = new Date(data.date + "T00:00:00Z");
+          fxDate = d.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+        }
+        setText("fxNote", "Exchange rates: ECB reference rates, " + fxDate + ".");
+        renderConverter(); renderTax(); renderDevex();
+      })
+      .catch(function(){ /* keep fallback rates */ });
+  }
+
+  /* ---------- init ---------- */
+  renderConverter();
+  renderTax();
+  renderDevex();
+  fetchFx();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://happytime1991.github.io/robux-devex-calculator/#app",
+      "name": "Robux to USD Calculator — DevEx, 30% Tax & Payout",
+      "url": "https://happytime1991.github.io/robux-devex-calculator/",
+      "description": "Free Roblox calculator that converts Robux to USD, KRW, EUR, JPY and GBP at the official DevEx rate of $0.0038, applies the 30% marketplace fee, reverse-calculates sale prices from a target payout, and checks DevEx eligibility at 30,000 Earned Robux.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Currency converter",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "featureList": [
+        "Robux to USD/currency converter at the DevEx rate and at purchase prices",
+        "30% Roblox marketplace fee calculator with reverse payout pricing",
+        "DevEx payout and 30,000 Earned Robux eligibility estimator"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://happytime1991.github.io/robux-devex-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is 1 Robux in USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Robux earned by a creator and cashed out through DevEx is worth $0.0038 at the standard rate, so 1,000 Robux is $3.80 and 30,000 Robux is $114. A player buying Robux pays about $0.0083 to $0.0111 per Robux depending on the pack size; the US web store sells 270 Robux for $2.99 and 24,000 Robux for $199.99."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much is 30,000 Robux in cash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30,000 Robux is $114 at the standard DevEx rate of $0.0038, which is also the minimum cash-out. If all of the Robux came from eligible in-experience spend by age-verified US players aged 18 or over, the same balance cashes out at $0.0054 per Robux, or $162."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the minimum Robux to cash out through DevEx?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The minimum is 30,000 Earned Robux, and it applies to every cash-out rather than only the first. Creators also need to be at least 13 years old, have a verified email, a DevEx portal account and an IRS W-9 or W-8 tax form on file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Roblox really take 30%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On in-experience sales such as game passes, developer products, subscriptions and private servers, Roblox keeps 30% as a marketplace fee and the creator receives 70% of the Robux spent. Avatar items on the Marketplace split 30% to the creator, 40% to the seller and 30% to Roblox; selling inside your own experience gives you both shares, 70%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do I receive for a 100 Robux game pass?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You receive 70 Robux after the 30% marketplace fee. Those 70 Robux are worth $0.266 at the standard DevEx rate of $0.0038."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I price an item at to receive a certain amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the payout you want by 0.70. To net 700 Robux, list the item at 1,000 Robux; to net 2,000 Robux, list it at about 2,858 Robux."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cash out Robux I bought or was given?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DevEx exchanges only Earned Robux, meaning revenue from your experiences, avatar items, paid access, private servers, Creator Store items and Creator Rewards. Robux from direct purchases, subscriptions or membership stipends, gifts, trades, gift cards and Robux transfers cannot be cashed out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do UGC creators pay the same 30% fee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not exactly. Avatar Marketplace sales split 30% to the creator, 40% to the seller and 30% to Roblox, and a hosting experience that is not yours takes the seller's 40%. Marketplace items also use a progressive revenue share that raises the creator share as the price rises above the asset type's price floor, reaching 70% at about six times the floor. In-experience sales always pay the flat 70%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a DevEx payout take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roblox estimates around 10 business days for a first DevEx payout and around 5 business days for returning participants, before the additional time the bank or payment provider takes. Requests are not processed on weekends or holidays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the rates on this page current?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as of 10 December 2026. The standard DevEx rate of $0.0038 per Earned Robux has applied since 5 September 2025, the US 18+ rate of $0.0054 since 8 June 2026, and the pack prices are the current US list on roblox.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
