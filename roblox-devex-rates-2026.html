@@ -363,7 +363,7 @@
     setText("blendRate", "$" + (total ? (paid / total) : 0).toFixed(5));
     setText("blendGain", money(paid - total * DEVEX));
     setText("blendGainNote", total ? "Compared with paying $0.0038 on all " + rx(total) : "Compared with the standard rate");
-    setText("totalNote", "Total: " + rx(total) + " Earned Robux");
+    setText("totalNote", "Total: " + Math.round(total).toLocaleString("en-US") + " Earned Robux");
   }
 
   [std, us].forEach(function(el){

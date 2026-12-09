@@ -120,7 +120,7 @@
               <span class="r-note" id="taxFeeNote">Marketplace fee on an in-experience sale</span>
             </div>
             <div class="result">
-              <span class="r-label">Cash value of your share</span>
+              <span class="r-label">Cash value of your payout</span>
               <span class="r-value" id="taxCash">$2.66</span>
               <span class="r-note" id="taxCashNote">700 R$ × $0.0038 at the standard DevEx rate</span>
             </div>
@@ -387,7 +387,7 @@
 
   function render(){
     var v = parseVal();
-    var net, fee, gross;
+    var net, fee, gross, exact;
 
     if (mode === "forward") {
       gross = Math.round(v);
@@ -400,10 +400,11 @@
       setText("taxBuyerNote", rx(gross) + " at the cheapest US pack rate, $8.33 per 1,000 R$");
     } else {
       net = Math.round(v);
-      gross = Math.ceil(net / (1 - FEE));
+      exact = net / (1 - FEE);
+      gross = Math.ceil(exact - 1e-9);
       fee = gross - net;
       setText("taxMainLabel", "List price for that payout");
-      setText("taxNetNote", "Rounded up to a whole Robux so the payout is met");
+      setText("taxNetNote", rx(net) + " ÷ 0.70 = " + exact.toFixed(2) + " R$ → list at " + rx(gross));
       setText("taxFeeLabel", "Roblox keeps (30%)");
       setText("taxFeeNote", "Deducted from the list price before your share");
       setText("taxBuyerNote", "The player spends " + rx(gross) + " to pay you " + rx(net));

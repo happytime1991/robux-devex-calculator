@@ -373,7 +373,7 @@
     setText("qLegacyNote", rx(v) + " × $0.0035");
     setText("qBuy", money(v * BUY_BEST));
     setText("qBuyNote", "≈ $8.33 per 1,000 R$ · whole packs cost a little more");
-    setText("qGross", rx(v / (1 - FEE)));
+    setText("qGross", rx(Math.ceil(v / (1 - FEE))));
     setText("qGrossNote", "Sell this much at your listed price to net " + rx(v) + " after the 30% fee");
   }
 
