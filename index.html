@@ -215,10 +215,8 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
 .related a span{display:block;font-size:12.5px;font-weight:500;color:#94a1b8;margin-top:5px;line-height:1.5}
 
 /* embed card */
-.embed-grid{display:grid;gap:18px}
-@media(min-width:820px){.embed-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}}
-.embed-preview{background:#080b13;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
-.embed-preview iframe{display:block;width:100%;height:430px;border:0}
+.embed-preview{background:#080b13;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;max-width:480px;margin:0 auto}
+.embed-preview iframe{display:block;width:100%;height:470px;border:0}
 .code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .code-box{margin:0;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c3cde0;background:#0a0f1b;border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px;overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch}
 .code-box code{font:inherit;color:inherit;background:none;border:0;padding:0;white-space:pre}
@@ -600,29 +598,23 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       </div>
     </div>
     <div class="card">
-      <div class="embed-grid">
-        <div>
-          <div class="code-head"><span class="out-title">Live preview</span></div>
-          <div class="embed-preview">
-            <iframe src="embed.html" title="Robux to USD calculator — embed preview" loading="lazy"></iframe>
-          </div>
-        </div>
-        <div>
-          <div class="code-head"><span class="out-title">Iframe code</span></div>
-          <pre class="code-box"><code id="embedCode">&lt;iframe src="https://happytime1991.github.io/robux-devex-calculator/embed.html"
-        title="Robux to USD &amp; 30% tax calculator"
-        width="100%" height="430"
-        style="border:0;border-radius:14px;max-width:520px;width:100%"
-        loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
-          <div class="embed-actions">
-            <button class="embed-btn" type="button" id="copyEmbed">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
-              Copy Embed Code
-            </button>
-            <a class="embed-link" href="embed.html" target="_blank" rel="noopener">Open the widget on its own →</a>
-          </div>
-          <p class="stamp" style="margin-top:11px">Works from 300px wide. 430px shows the converter in full; the 30% tax view uses the same box, and both stack on mobile.</p>
-        </div>
+      <div class="code-head"><span class="out-title">Live preview</span>
+        <a class="embed-link" href="embed.html" target="_blank" rel="noopener">Open the widget on its own →</a>
+      </div>
+      <div class="embed-preview">
+        <iframe src="embed.html" title="Robux to USD calculator — embed preview" loading="lazy"></iframe>
+      </div>
+
+      <div class="code-head" style="margin-top:20px"><span class="out-title">Iframe code</span></div>
+      <pre class="code-box"><code id="embedCode">&lt;iframe src="https://happytime1991.github.io/robux-devex-calculator/embed.html"
+        width="100%" height="470" style="border:0;border-radius:14px;max-width:520px"
+        title="Robux to USD &amp; 30% tax calculator" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      <div class="embed-actions">
+        <button class="embed-btn" type="button" id="copyEmbed">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
+          Copy Embed Code
+        </button>
+        <span class="stamp">Works from 300px wide · no ads inside · rates updated with the calculator</span>
       </div>
     </div>
   </section>
