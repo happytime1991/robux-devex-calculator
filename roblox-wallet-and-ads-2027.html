@@ -206,7 +206,7 @@
             <tr><td>Day 30</td><td class="num" id="w30">$0.00</td><td class="num" id="d30">$0.00</td><td class="num" id="g30">$0.00</td></tr>
             <tr><td>Day 45</td><td class="num" id="w45">$92.70</td><td class="num" id="d45">$185.40</td><td class="num" id="g45">−$92.70</td></tr>
             <tr><td>Day 60</td><td class="num" id="w60">$185.40</td><td class="num" id="d60">$185.40</td><td class="num" id="g60">$0.00</td></tr>
-            <tr><td>Day 90</td><td class="num" id="w90">$371.00</td><td class="num" id="d90">$370.80</td><td class="num" id="g90">$0.20</td></tr>
+            <tr><td>Day 90</td><td class="num" id="w90">$370.80</td><td class="num" id="d90">$370.80</td><td class="num" id="g90">$0.20</td></tr>
           </tbody>
           <tfoot>
             <tr><td colspan="4">DevEx figures assume one request per 30 days, filed as soon as the month's earnings clear 30,000 R$, with about 7 calendar days of review. Wallet figures assume every day's earnings are held for the full hold period and then paid. If you file a DevEx request the moment you clear 30,000 R$, it can land before the Wallet's first payout — the balance is not held — but it arrives in 30,000 R$ lumps and each request can be refused below the minimum. Neither row includes tax withholding or bank fees.</td></tr>
@@ -518,8 +518,13 @@
 
     var walletFirst = hold + 1;
     var devexFirst = 30 + 7;
-    setText("firstCash", "Day " + walletFirst + " vs day " + devexFirst);
-    setText("firstCashNote", "Wallet pays the day after the hold ends; DevEx pays at month end plus about 7 days of review");
+    if (month < MIN_DEVEX){
+      setText("firstCash", "Day " + walletFirst + " vs never");
+      setText("firstCashNote", "Wallet pays the day after the hold ends; DevEx refuses every request below 30,000 R$, so this balance never cashes out");
+    } else {
+      setText("firstCash", "Day " + walletFirst + " vs day " + devexFirst);
+      setText("firstCashNote", "Wallet pays the day after the hold ends; DevEx pays at month end plus about 7 days of review");
+    }
 
     function walletAt(day){ return Math.max(0, day - hold) * daily; }
     function devexAt(day){
