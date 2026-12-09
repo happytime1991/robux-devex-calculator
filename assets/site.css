@@ -302,3 +302,46 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   .cta{padding:18px 16px}
   .btn{width:100%;justify-content:center}
 }
+
+/* =========================================================
+   Music ID finder (roblox-music-codes.html)
+   ========================================================= */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.finder{display:grid;gap:14px}
+.finder-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.search{position:relative;flex:1 1 300px;min-width:0}
+.search svg{position:absolute;left:14px;top:50%;margin-top:-8px;width:16px;height:16px;color:#7f8da6;pointer-events:none}
+.search input{width:100%;background:#0a0f1b;border:1px solid var(--line-strong);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:13px 14px 13px 42px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#5b6880}
+.search input:focus{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba(124,245,168,.13)}
+.finder-count{font-family:var(--mono);font-size:12.5px;color:#94a1b8;white-space:nowrap;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{appearance:none;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#b6c2d6;font:inherit;font-size:12.5px;font-weight:650;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.fchip:hover{color:var(--text);border-color:var(--line-strong)}
+.fchip.is-active{background:linear-gradient(180deg,rgba(124,245,168,.20),rgba(124,245,168,.10));color:var(--mint);border-color:rgba(124,245,168,.34)}
+.fchip span{font-family:var(--mono);font-size:11px;color:#7f8da6;margin-left:3px}
+.fchip.is-active span{color:rgba(124,245,168,.75)}
+.fchip:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.tracks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trk{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.trk[hidden]{display:none}
+.trk-main{min-width:0;flex:1 1 220px}
+.trk-title{margin:0;font-size:14.5px;font-weight:700;color:var(--text);line-height:1.35;overflow-wrap:anywhere}
+.trk-artist{margin:2px 0 0;font-size:12px;color:#8e9bb2;line-height:1.4}
+.trk-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.trk-dur{font-family:var(--mono);font-size:11.5px;color:#7f8da6;min-width:38px;text-align:right}
+.trk-id{font-family:var(--mono);font-size:12.5px;color:#c3cde0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.trk .copy{padding:5px 9px}
+.trk .copy.is-done{color:var(--mint);border-color:rgba(124,245,168,.4);background:rgba(124,245,168,.12)}
+.srctag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:5px;vertical-align:2px;margin-left:4px}
+.srctag.roblox{background:rgba(139,167,255,.14);color:var(--blue);border:1px solid rgba(139,167,255,.3)}
+.srctag.community{background:rgba(255,255,255,.07);color:#a8b4c8;border:1px solid var(--line)}
+.empty{margin:6px 0 0;padding:14px;border:1px dashed var(--line-strong);border-radius:10px;color:#94a1b8;font-size:13.5px;text-align:center}
+.empty[hidden]{display:none}
+@media(max-width:560px){
+  .trk{padding:9px 10px}
+  .trk-dur{display:none}
+  .trk-meta{gap:6px}
+  .trk-id{font-size:12px}
+}
