@@ -90,13 +90,15 @@ select:focus-visible{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba
     </div>
   </label>
 
-  <select id="cur" aria-label="Display currency">
-    <option value="USD">Display in USD</option>
-    <option value="KRW">Display in KRW</option>
-    <option value="EUR">Display in EUR</option>
-    <option value="JPY">Display in JPY</option>
-    <option value="GBP">Display in GBP</option>
-  </select>
+  <div id="curRow">
+    <select id="cur" aria-label="Display currency">
+      <option value="USD">Display in USD</option>
+      <option value="KRW">Display in KRW</option>
+      <option value="EUR">Display in EUR</option>
+      <option value="JPY">Display in JPY</option>
+      <option value="GBP">Display in GBP</option>
+    </select>
+  </div>
 
   <div class="results" aria-live="polite">
     <div class="r main">
@@ -200,7 +202,7 @@ select:focus-visible{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba
       setText("k1", conv ? "DevEx cash-out" : "You receive (70%)");
       setText("k2", conv ? "US 18+ rate" : "Roblox keeps (30%)");
       setText("k3", conv ? "Cost to buy at best pack price" : "Cash value of your share");
-      $("cur").parentNode.style.display = conv ? "" : "none";
+      $("curRow").style.display = conv ? "" : "none";
       amount.value = conv ? "30,000" : "1,000";
       render();
     });
