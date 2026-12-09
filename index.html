@@ -215,8 +215,13 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
 .related a span{display:block;font-size:12.5px;font-weight:500;color:#94a1b8;margin-top:5px;line-height:1.5}
 
 /* embed card */
-.embed-preview{background:#080b13;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;max-width:480px;margin:0 auto}
-.embed-preview iframe{display:block;width:100%;height:470px;border:0}
+.embed-top{display:grid;gap:20px}
+@media(min-width:800px){.embed-top{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:26px;align-items:start}}
+.embed-preview{background:#080b13;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.embed-preview iframe{display:block;width:100%;height:540px;border:0}
+.embed-h{font-size:15px;font-weight:750;margin:0 0 10px}
+.embed-list{margin:0 0 16px;padding-left:18px;color:#c3cde0;font-size:13.5px;line-height:1.55}
+.embed-list li{margin-bottom:7px}
 .code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .code-box{margin:0;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c3cde0;background:#0a0f1b;border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px;overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch}
 .code-box code{font:inherit;color:inherit;background:none;border:0;padding:0;white-space:pre}
@@ -594,28 +599,33 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
     <div class="section-head">
       <div>
         <h2><span class="num">06</span> Embed this calculator on your site</h2>
-        <p class="section-sub">Paste one iframe into a blog post, a Notion page or a forum reply and your readers get the Robux → money converter and the 30% tax calculator without leaving your page. It is free, carries no ads of its own, and links back here.</p>
+        <p class="section-sub">Paste one iframe into a blog post, a Notion page or a forum reply and your readers get the Robux → money converter and the 30% tax calculator without leaving your page. Free, carries no ads of its own, and links back here.</p>
       </div>
     </div>
     <div class="card">
-      <div class="code-head"><span class="out-title">Live preview</span>
-        <a class="embed-link" href="embed.html" target="_blank" rel="noopener">Open the widget on its own →</a>
+      <div class="embed-top">
+        <div class="embed-preview">
+          <iframe src="embed.html" title="Robux to USD calculator — embed preview" loading="lazy"></iframe>
+        </div>
+        <div>
+          <h3 class="embed-h">What your readers get</h3>
+          <ul class="embed-list">
+            <li>Robux → USD at the official $0.0038 DevEx rate, with the $0.0054 US 18+ rate beside it</li>
+            <li>The 30% marketplace fee both ways: sale price to payout, and a payout target back to a list price</li>
+            <li>Five display currencies (USD, KRW, EUR, JPY, GBP) at live ECB rates, all calculated in the browser</li>
+          </ul>
+          <button class="embed-btn" type="button" id="copyEmbed">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
+            Copy Embed Code
+          </button>
+          <p class="stamp" style="margin-top:11px">Works from 300px wide · no ads inside · rates updated with this page</p>
+          <p class="stamp" style="margin-top:7px"><a class="embed-link" href="embed.html" target="_blank" rel="noopener">Open the widget on its own →</a></p>
+        </div>
       </div>
-      <div class="embed-preview">
-        <iframe src="embed.html" title="Robux to USD calculator — embed preview" loading="lazy"></iframe>
-      </div>
-
       <div class="code-head" style="margin-top:20px"><span class="out-title">Iframe code</span></div>
       <pre class="code-box"><code id="embedCode">&lt;iframe src="https://happytime1991.github.io/robux-devex-calculator/embed.html"
-        width="100%" height="470" style="border:0;border-radius:14px;max-width:520px"
+        width="100%" height="540" style="border:0;border-radius:14px;max-width:520px"
         title="Robux to USD &amp; 30% tax calculator" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
-      <div class="embed-actions">
-        <button class="embed-btn" type="button" id="copyEmbed">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.9A1.6 1.6 0 0 0 8.9 1H3.6A1.6 1.6 0 0 0 2 2.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.9"/></svg>
-          Copy Embed Code
-        </button>
-        <span class="stamp">Works from 300px wide · no ads inside · rates updated with the calculator</span>
-      </div>
     </div>
   </section>
 

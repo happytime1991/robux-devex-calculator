@@ -7,10 +7,12 @@
 <meta name="description" content="Embeddable Robux to USD and 30% marketplace tax calculator. Official DevEx rate $0.0038 per Earned Robux.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#080b13">
+<script>if (window.self !== window.top) document.documentElement.className += " is-embedded";</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e18'/%3E%3Cpath d='M20 16h15c7 0 12 4.6 12 11.2 0 4-1.8 7.1-4.9 8.8L48 48H38l-4.6-10H28v10h-8V16zm8 7v8h6.4c2.7 0 4.4-1.6 4.4-4s-1.7-4-4.4-4H28z' fill='%237cf5a8'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#080b13;
+  --embed-bg:transparent;
   --surface:#111827;
   --surface-2:#151d2e;
   --line:rgba(255,255,255,.09);
@@ -24,6 +26,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html.is-embedded body{background:transparent;background-image:none}
 body{
   background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
