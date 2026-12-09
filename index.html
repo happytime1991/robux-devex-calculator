@@ -208,6 +208,12 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
 .faq .a p:last-child{margin:0}
 .faq .a code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
 
+/* guides section on the home page */
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.related a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;color:var(--text);font-size:14.5px;font-weight:700;line-height:1.4}
+.related a:hover{border-color:rgba(124,245,168,.4);background:var(--surface-2);text-decoration:none}
+.related a span{display:block;font-size:12.5px;font-weight:500;color:#94a1b8;margin-top:5px;line-height:1.5}
+
 /* footer */
 .site-foot{margin-top:56px;border-top:1px solid var(--line);background:rgba(0,0,0,.25);padding:34px 0 44px}
 .foot-grid{display:grid;gap:26px}
@@ -243,6 +249,9 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       <a href="#devex">DevEx</a>
       <a href="#compare">Compare</a>
       <a href="#faq">FAQ</a>
+      <a href="30000-robux-to-usd.html">30,000 R$ guide</a>
+      <a href="roblox-30-percent-tax.html">Fee guide</a>
+      <a href="roblox-devex-rates-2026.html">Rates 2026</a>
     </nav>
   </div>
 </header>
@@ -645,6 +654,21 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       </details>
     </div>
   </section>
+
+  <!-- ============ GUIDES ============ -->
+  <section class="section wrap" id="guides">
+    <div class="section-head">
+      <div>
+        <h2><span class="num">07</span> In-depth guides</h2>
+        <p class="section-sub">The long answers behind the calculators, each with its own worked tables.</p>
+      </div>
+    </div>
+    <div class="related">
+      <a href="30000-robux-to-usd.html">How much is 30,000 Robux in USD?<span>Why it is the cash-out minimum, what it pays at each rate, and what it costs to buy</span></a>
+      <a href="roblox-30-percent-tax.html">Roblox 30% marketplace tax<span>Forward and reverse fee calculator, a 100–100,000 R$ table, and the UGC split</span></a>
+      <a href="roblox-devex-rates-2026.html">Roblox DevEx rates 2026<span>Standard $0.0038 vs US 18+ $0.0054, who qualifies, and payout timing</span></a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -665,13 +689,13 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       </ul>
     </div>
     <div>
-      <h4>On this page</h4>
-      <ul>
-        <li><a href="#converter">Robux to USD converter</a></li>
-        <li><a href="#tax">30% marketplace tax</a></li>
-        <li><a href="#devex">DevEx eligibility</a></li>
-        <li><a href="#compare">DevEx vs. purchase value</a></li>
-        <li><a href="#faq">FAQ</a></li>
+      <h4>Guides</h4>
+      <ul class="foot-nav">
+        <li><a href="30000-robux-to-usd.html">30,000 Robux in USD</a></li>
+        <li><a href="roblox-30-percent-tax.html">Roblox 30% marketplace tax</a></li>
+        <li><a href="roblox-devex-rates-2026.html">DevEx rates 2026</a></li>
+        <li><a href="about.html">About &amp; data sources</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
       </ul>
     </div>
   </div>

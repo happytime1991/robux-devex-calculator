@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &amp; Data Sources — RobuxCalc</title>
+<meta name="description" content="Who runs RobuxCalc, the official Roblox and ECB sources behind every rate and price, how each figure is calculated, and how to report a correction.">
+<link rel="canonical" href="https://happytime1991.github.io/robux-devex-calculator/about.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0a0e18">
+<meta name="author" content="RobuxCalc">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RobuxCalc">
+<meta property="og:title" content="About RobuxCalc &amp; Data Sources">
+<meta property="og:description" content="The official Roblox documentation and ECB exchange rates behind this calculator, how each figure is calculated, and how to report a correction.">
+<meta property="og:url" content="https://happytime1991.github.io/robux-devex-calculator/about.html">
+<meta property="og:image" content="https://happytime1991.github.io/robux-devex-calculator/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="About RobuxCalc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About RobuxCalc &amp; Data Sources">
+<meta name="twitter:description" content="Where every Roblox rate and Robux price on this site comes from.">
+<meta name="twitter:image" content="https://happytime1991.github.io/robux-devex-calculator/assets/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e18'/%3E%3Cpath d='M20 16h15c7 0 12 4.6 12 11.2 0 4-1.8 7.1-4.9 8.8L48 48H38l-4.6-10H28v10h-8V16zm8 7v8h6.4c2.7 0 4.4-1.6 4.4-4s-1.7-4-4.4-4H28z' fill='%237cf5a8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e18'/%3E%3Cpath d='M20 16h15c7 0 12 4.6 12 11.2 0 4-1.8 7.1-4.9 8.8L48 48H38l-4.6-10H28v10h-8V16zm8 7v8h6.4c2.7 0 4.4-1.6 4.4-4s-1.7-4-4.4-4H28z' fill='%237cf5a8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./" aria-label="RobuxCalc home">
+      <span class="brand-mark" aria-hidden="true">R</span><span class="brand-text">Robux<span>Calc</span></span>
+    </a>
+    <nav class="head-nav" aria-label="Main">
+      <a href="./">Calculator</a>
+      <a href="30000-robux-to-usd.html">30,000 R$</a>
+      <a href="roblox-30-percent-tax.html">30% Tax</a>
+      <a href="roblox-devex-rates-2026.html">DevEx Rates</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="./">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">About &amp; data sources</span>
+    </nav>
+
+    <section class="hero slim">
+      <span class="eyebrow">About this site</span>
+      <h1>About RobuxCalc &amp; Our Data Sources</h1>
+      <p class="lede">RobuxCalc is a free, single-purpose calculator for Roblox creators and players. Every number it shows is traceable to a published Roblox or European Central Bank figure — this page lists them.</p>
+      <p class="stamp">Page last reviewed: 10 December 2026</p>
+    </section>
+
+    <section class="section" id="what">
+      <div class="section-head">
+        <div><h2><span class="num">01</span> What this site is</h2></div>
+      </div>
+      <div class="article">
+        <p>RobuxCalc answers three questions that Roblox's own tools answer in separate places:</p>
+        <ul>
+          <li><strong>What is this many Robux worth in real money?</strong> At the official DevEx rate, and — separately — at the price a player pays to buy them.</li>
+          <li><strong>What does Roblox keep?</strong> The 30% marketplace fee, in either direction: sale price to payout, or payout to the price you need to charge.</li>
+          <li><strong>Can I cash out yet?</strong> The 30,000 Earned Robux minimum, plus the other DevEx requirements.</li>
+        </ul>
+        <p>Everything runs in your browser. There is no account, no sign-up, no upload and no database: the numbers you type stay on your device. That is also why the site can be a static page on GitHub Pages.</p>
+        <p>The site is an independent project maintained by the developer of the public repository at <a href="https://github.com/happytime1991/robux-devex-calculator" rel="noopener" target="_blank">github.com/happytime1991/robux-devex-calculator</a>. The source, the commit history and every rate change are visible there.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head">
+        <div>
+          <h2><span class="num">02</span> Official sources</h2>
+          <p class="section-sub">Each figure on the site comes from one of these pages. Links open in a new tab.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>The source behind each number used by the calculators.</caption>
+          <thead>
+            <tr><th scope="col">Figure</th><th scope="col">Value used</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Standard DevEx rate</td>
+              <td class="num">$0.0038 / R$</td>
+              <td><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow noopener" target="_blank">Roblox — Developer Exchange</a></td>
+            </tr>
+            <tr>
+              <td>US 18+ DevEx rate</td>
+              <td class="num">$0.0054 / R$</td>
+              <td><a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" rel="nofollow noopener" target="_blank">Roblox — 18+ DevEx rate</a></td>
+            </tr>
+            <tr>
+              <td>Legacy DevEx rate</td>
+              <td class="num">$0.0035 / R$</td>
+              <td><a href="https://en.help.roblox.com/hc/en-us/articles/13061189551124-Developer-Exchange-Help-and-Information-Page" rel="nofollow noopener" target="_blank">Roblox — DevEx help page</a></td>
+            </tr>
+            <tr>
+              <td>Marketplace fee &amp; UGC split</td>
+              <td class="num">30% / 70%</td>
+              <td><a href="https://create.roblox.com/docs/marketplace/marketplace-fees-and-commissions" rel="nofollow noopener" target="_blank">Roblox — Marketplace fees and commissions</a></td>
+            </tr>
+            <tr>
+              <td>Minimum cash-out</td>
+              <td class="num">30,000 R$</td>
+              <td><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow noopener" target="_blank">Roblox — Developer Exchange</a></td>
+            </tr>
+            <tr>
+              <td>Robux pack prices (US web)</td>
+              <td class="num">$2.99 – $199.99</td>
+              <td><a href="https://www.roblox.com/upgrades/robux" rel="nofollow noopener" target="_blank">roblox.com — Robux packs</a></td>
+            </tr>
+            <tr>
+              <td>Currency conversion</td>
+              <td class="num">ECB reference rates</td>
+              <td><a href="https://www.frankfurter.dev/" rel="nofollow noopener" target="_blank">Frankfurter API</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="nofollow noopener" target="_blank">European Central Bank</a></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Rates and prices were checked against these pages on 10 December 2026. Roblox can change any of them without notice; the amount shown in your own DevEx portal or checkout is authoritative.</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section-head">
+        <div>
+          <h2><span class="num">03</span> How the numbers are calculated</h2>
+        </div>
+      </div>
+      <div class="article">
+        <h3>Cash-out value</h3>
+        <p><code>USD = Earned Robux × rate</code>, where the rate is $0.0038 for Robux earned from 5 September 2025, $0.0035 for earlier balances, and $0.0054 only for eligible US 18+ in-experience spend from 8 June 2026.</p>
+        <h3>Payout after the marketplace fee</h3>
+        <p><code>Payout = Sale price × 0.70</code>. The reverse direction is <code>Sale price = Payout ÷ 0.70</code>, rounded up to the next whole Robux so the target is actually met.</p>
+        <h3>What a purchase costs</h3>
+        <p><code>Cost per Robux = pack price ÷ pack size</code>. The calculators use the cheapest US web pack ($199.99 for 24,000 R$, or $8.33 per 1,000) as the reference rate, because larger purchases are almost always assembled from the biggest pack. The tables also show what whole-pack combinations actually cost.</p>
+        <h3>Currency display</h3>
+        <p>Payouts are calculated in USD, then converted for display using ECB reference rates fetched when the page loads. Roblox sets regional prices separately, so non-USD figures are an estimate of value, not a quote.</p>
+        <h3>Rounding</h3>
+        <p>Robux amounts are whole numbers; dollar values are rounded to the cent for display and never rounded up to flatter a payout. Where a calculation produces a fraction of a Robux, the page says so.</p>
+      </div>
+    </section>
+
+    <section class="section" id="editorial">
+      <div class="section-head">
+        <div><h2><span class="num">04</span> Corrections and contact</h2></div>
+      </div>
+      <div class="article">
+        <p>If a rate has changed, a table is wrong, or a page contradicts Roblox's documentation, please report it. The fastest route is the public issue tracker for this site:</p>
+        <ul>
+          <li><a href="https://github.com/happytime1991/robux-devex-calculator/issues" rel="noopener" target="_blank">Open an issue on GitHub</a> — include the page, the figure you see and the official source that contradicts it.</li>
+        </ul>
+        <p>Corrections to published rates are applied as soon as they are confirmed, and the change appears in the repository's commit history. Rate and price figures carry the date they were last checked, so you can tell how current a page is.</p>
+        <p>The site carries advertising, which is how it stays free. Advertising has no influence on the numbers, the pages or the order in which tools appear. See the <a href="privacy.html">privacy policy</a> for how advertising cookies work here.</p>
+      </div>
+    </section>
+
+    <section class="section" id="disclaimer">
+      <div class="section-head">
+        <div><h2><span class="num">05</span> Disclaimer</h2></div>
+      </div>
+      <div class="article">
+        <p>RobuxCalc is <strong>not affiliated with, endorsed by, sponsored by or connected to Roblox Corporation</strong>. Roblox, Robux, DevEx and the Roblox logo are trademarks of Roblox Corporation. This site is an independent reference tool that applies Roblox's published rates.</p>
+        <p>Figures are provided for information and planning. They are not financial, tax or legal advice, and they are not a quote from Roblox. Cash-out amounts depend on your account status, eligibility, tax withholding and payment provider, all of which only Roblox can confirm. Always check the figure shown in your DevEx portal before relying on it.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Related pages">
+      <div class="related">
+        <a href="./">Robux to USD calculator<span>Convert Robux, apply the 30% fee and check eligibility</span></a>
+        <a href="30000-robux-to-usd.html">30,000 Robux in USD<span>The cash-out minimum in dollars</span></a>
+        <a href="privacy.html">Privacy policy<span>Cookies, advertising and what this site does not collect</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h4>About</h4>
+      <p>RobuxCalc is a free, ad-supported calculator for Roblox creators and players. It runs entirely in your browser — nothing you type is sent anywhere or stored.</p>
+      <p style="margin-top:10px">Not affiliated with, endorsed by, or sponsored by Roblox Corporation.</p>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <ul class="foot-nav">
+        <li><a href="./">Robux to USD calculator</a></li>
+        <li><a href="30000-robux-to-usd.html">30,000 Robux in USD</a></li>
+        <li><a href="roblox-30-percent-tax.html">30% marketplace tax</a></li>
+        <li><a href="roblox-devex-rates-2026.html">DevEx rates 2026</a></li>
+        <li><a href="about.html">About &amp; sources</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Official sources</h4>
+      <ul>
+        <li><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow noopener" target="_blank">DevEx program &amp; exchange rates</a></li>
+        <li><a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" rel="nofollow noopener" target="_blank">US 18+ exchange rate</a></li>
+        <li><a href="https://create.roblox.com/docs/marketplace/marketplace-fees-and-commissions" rel="nofollow noopener" target="_blank">Marketplace fees &amp; commissions</a></li>
+        <li><a href="https://en.help.roblox.com/hc/en-us/articles/13061189551124-Developer-Exchange-Help-and-Information-Page" rel="nofollow noopener" target="_blank">DevEx help page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 RobuxCalc · Rates verified 10 December 2026</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://happytime1991.github.io/robux-devex-calculator/about.html#page",
+      "url": "https://happytime1991.github.io/robux-devex-calculator/about.html",
+      "name": "About RobuxCalc & Data Sources",
+      "description": "Who runs RobuxCalc, the official Roblox and European Central Bank sources behind every rate and price, how each figure is calculated, and how to report a correction.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://happytime1991.github.io/robux-devex-calculator/#site",
+        "name": "RobuxCalc",
+        "url": "https://happytime1991.github.io/robux-devex-calculator/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RobuxCalc",
+        "url": "https://happytime1991.github.io/robux-devex-calculator/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://happytime1991.github.io/robux-devex-calculator/"},
+        {"@type": "ListItem", "position": 2, "name": "About & data sources", "item": "https://happytime1991.github.io/robux-devex-calculator/about.html"}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
