@@ -133,6 +133,7 @@ select:focus-visible{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba
 .quick button{appearance:none;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#b6c2d6;font:inherit;font-size:12.5px;font-weight:650;font-family:var(--mono);padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .quick button:hover{background:rgba(124,245,168,.1);border-color:rgba(124,245,168,.35);color:var(--mint)}
 .quick button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.quick[hidden]{display:none}
 
 /* results */
 .result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px}
@@ -313,17 +314,17 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
             </button>
           </div>
           <div class="result is-main">
-            <span class="r-label">DevEx standard rate</span>
+            <span class="r-label" id="lblDevex">DevEx standard rate</span>
             <span class="r-value" id="convDevex">$114.00</span>
             <span class="r-note" id="convDevexNote">at $0.0038 per Earned Robux (Roblox DevEx, since 5 Sep 2025)</span>
           </div>
           <div class="result is-alt">
-            <span class="r-label">DevEx US 18+ rate</span>
+            <span class="r-label" id="lblUs18">DevEx US 18+ rate</span>
             <span class="r-value" id="convUs18">$162.00</span>
             <span class="r-note">Only for eligible in-experience spend by US players age-verified 18+, in games that meet Roblox's character criteria, at $0.0054/R$ (since 8 Jun 2026)</span>
           </div>
           <div class="result">
-            <span class="r-label">Purchase value (best pack)</span>
+            <span class="r-label" id="lblBuy">Purchase value (best pack)</span>
             <span class="r-value" id="convBuy">$249.99</span>
             <span class="r-note" id="convBuyNote">What this many Robux would cost to buy at the best US web price, 24,000 R$ for $199.99</span>
           </div>
@@ -821,7 +822,10 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       convLabel.textContent = isR2M ? "Robux amount" : "Cash amount";
       convUnit.textContent = isR2M ? "R$" : cur;
       convOutTitle.textContent = isR2M ? "Creator cash-out value" : "Robux you need";
-      convAmount.value = isR2M ? "30,000" : (cur === "USD" ? "100" : "100");
+      setText("lblDevex", isR2M ? "DevEx standard rate" : "Earned Robux to cash out");
+      setText("lblUs18", isR2M ? "DevEx US 18+ rate" : "Earned Robux at the US 18+ rate");
+      setText("lblBuy", isR2M ? "Purchase value (best pack)" : "Robux you can buy");
+      convAmount.value = isR2M ? "30,000" : num(100 * (FX[cur] || 1), ZERO_DEC[cur] ? 0 : 2);
       convQuick.hidden = !isR2M;
       renderConverter();
     });
@@ -850,8 +854,8 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       gross = v;
       net = gross * (1 - FEE);
     } else {
-      net = v;
-      gross = net / (1 - FEE);
+      gross = Math.ceil(v / (1 - FEE));
+      net = gross * (1 - FEE);
     }
 
     var fee = gross - net;
@@ -859,13 +863,19 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
     var buyerUsd = gross * BEST_RATE;
     var share = buyerUsd > 0 ? (cashUsd / buyerUsd) * 100 : 0;
 
-    setText("taxNet", rx(net));
+    if (taxMode === "forward") {
+      setText("taxNet", rx(net));
+      setText("taxMainLabel", "You receive (70%)");
+      setText("taxNetNote", "Sale price " + rx(gross) + " × 70% after Roblox's 30% marketplace fee");
+    } else {
+      setText("taxNet", rx(gross));
+      setText("taxMainLabel", "Price to list at");
+      setText("taxNetNote", "Rounded up from " + num(v / (1 - FEE), 2) + " R$ — listing at " + rx(gross)
+        + " leaves you " + rx(net) + " after the 30% fee");
+    }
     setText("taxFee", rx(fee));
     setText("taxCash", money(cashUsd));
     setText("taxBuyer", money(buyerUsd));
-    setText("taxNetNote", taxMode === "forward"
-      ? "Sale price " + rx(gross) + " × 70% after Roblox's 30% marketplace fee"
-      : "The payout you asked for, after Roblox's 30% marketplace fee");
     setText("taxFeeNote", taxMode === "forward"
       ? "30% of " + rx(gross) + " — Roblox's platform / marketplace fee"
       : "Roblox's 30% cut of the " + rx(gross) + " sale");
@@ -896,7 +906,7 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
       var fwd = taxMode === "forward";
       taxLabel.textContent = fwd ? "Item sale price" : "Desired payout";
       taxOutTitle.textContent = fwd ? "Your payout" : "Price to list at";
-      taxMainLabel.textContent = fwd ? "You receive (70%)" : "Payout you will net";
+
       taxGrossLabel.textContent = fwd ? "Roblox keeps (30%)" : "Roblox's 30% cut";
       taxAmount.value = fwd ? "1,000" : "700";
       renderTax();
@@ -964,10 +974,16 @@ tfoot td{font-size:12.5px;color:var(--muted);white-space:normal;line-height:1.5;
   /* ---------- currency switch ---------- */
   var curSel = document.getElementById("curSel");
   curSel.addEventListener("change", function(){
+    var prev = cur;
     cur = curSel.value;
+    var ratio = (FX[cur] || 1) / (FX[prev] || 1);
     var unit = document.getElementById("dxGoalUnit");
     if (unit) unit.textContent = cur;
-    if (convMode === "m2r") convUnit.textContent = cur;
+    if (convMode === "m2r") {
+      convUnit.textContent = cur;
+      convAmount.value = num(parseVal(convAmount) * ratio, ZERO_DEC[cur] ? 0 : 2);
+    }
+    dxGoal.value = num(parseVal(dxGoal) * ratio, ZERO_DEC[cur] ? 0 : 2);
     renderConverter();
     renderTax();
     renderDevex();
