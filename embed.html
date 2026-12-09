@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robux to USD Calculator — embeddable widget</title>
+<meta name="description" content="Embeddable Robux to USD and 30% marketplace tax calculator. Official DevEx rate $0.0038 per Earned Robux.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#080b13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e18'/%3E%3Cpath d='M20 16h15c7 0 12 4.6 12 11.2 0 4-1.8 7.1-4.9 8.8L48 48H38l-4.6-10H28v10h-8V16zm8 7v8h6.4c2.7 0 4.4-1.6 4.4-4s-1.7-4-4.4-4H28z' fill='%237cf5a8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#080b13;
+  --surface:#111827;
+  --surface-2:#151d2e;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#e9eef9;
+  --muted:#96a3bb;
+  --mint:#7cf5a8;
+  --blue:#8ba7ff;
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  font-size:15px;line-height:1.5;padding:10px;
+  background-image:radial-gradient(420px 260px at 10% -20%,rgba(124,245,168,.10),transparent 62%),
+                   radial-gradient(420px 260px at 92% -10%,rgba(139,167,255,.11),transparent 60%);
+  background-repeat:no-repeat;
+}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+.widget{
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 16px 40px -26px rgba(0,0,0,.95);
+  padding:13px;display:flex;flex-direction:column;gap:11px;
+}
+.seg{display:flex;gap:3px;padding:3px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:10px}
+.seg button{
+  flex:1 1 0;appearance:none;border:0;background:transparent;color:var(--muted);
+  font:inherit;font-size:12.5px;font-weight:700;padding:7px 4px;border-radius:8px;cursor:pointer;
+  transition:background .15s,color .15s;white-space:nowrap;
+}
+.seg button:hover{color:var(--text)}
+.seg button.is-active{background:linear-gradient(180deg,rgba(124,245,168,.20),rgba(124,245,168,.10));color:var(--mint);box-shadow:inset 0 0 0 1px rgba(124,245,168,.34)}
+.seg button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.field{display:block}
+.field>span{display:block;font-size:12px;font-weight:700;color:#b6c2d6;margin-bottom:5px}
+.input-wrap{display:flex;align-items:center;background:#0a0f1b;border:1px solid var(--line-strong);border-radius:10px;padding:0 3px 0 12px}
+.input-wrap:focus-within{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba(124,245,168,.13)}
+.input-wrap input{flex:1 1 auto;min-width:0;background:transparent;border:0;color:var(--text);font:inherit;font-size:18px;font-weight:700;font-family:var(--mono);padding:9px 0;outline:none}
+.input-wrap .unit{flex:0 0 auto;color:var(--muted);font-size:13px;font-weight:700;padding:0 9px;font-family:var(--mono)}
+select{
+  appearance:none;width:100%;background:#0a0f1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2396a3bb' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:inherit;font-size:13.5px;font-weight:600;
+  padding:9px 34px 9px 12px;outline:none;cursor:pointer;
+}
+select:focus-visible{border-color:rgba(124,245,168,.6);box-shadow:0 0 0 3px rgba(124,245,168,.13)}
+.results{display:flex;flex-direction:column;gap:6px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.r .k{font-size:12.5px;font-weight:650;color:#b6c2d6}
+.r .v{font-family:var(--mono);font-size:15px;font-weight:800;text-align:right;white-space:nowrap;letter-spacing:-.02em}
+.r .n{grid-column:1/-1;font-size:11px;color:#7f8da6;line-height:1.4}
+.r.main{background:linear-gradient(135deg,rgba(124,245,168,.14),rgba(139,167,255,.07));border-color:rgba(124,245,168,.34)}
+.r.main .v{color:var(--mint);font-size:clamp(21px,5.4vw,27px)}
+.foot{margin:0;font-size:11px;color:#7f8da6;line-height:1.45}
+.credit{margin:0;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px;color:#7f8da6;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.credit a{font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="widget">
+  <div class="seg" role="group" aria-label="Calculation">
+    <button type="button" class="is-active" data-mode="conv" aria-pressed="true">Robux → USD</button>
+    <button type="button" data-mode="tax" aria-pressed="false">30% tax</button>
+  </div>
+
+  <label class="field">
+    <span id="inputLabel">Robux amount</span>
+    <div class="input-wrap">
+      <input id="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30,000">
+      <span class="unit" id="unit">R$</span>
+    </div>
+  </label>
+
+  <select id="cur" aria-label="Display currency">
+    <option value="USD">Display in USD</option>
+    <option value="KRW">Display in KRW</option>
+    <option value="EUR">Display in EUR</option>
+    <option value="JPY">Display in JPY</option>
+    <option value="GBP">Display in GBP</option>
+  </select>
+
+  <div class="results" aria-live="polite">
+    <div class="r main">
+      <span class="k" id="k1">DevEx cash-out</span>
+      <span class="v" id="v1">$114.00</span>
+      <span class="n" id="n1">30,000 R$ × $0.0038 per Earned Robux</span>
+    </div>
+    <div class="r">
+      <span class="k" id="k2">US 18+ rate</span>
+      <span class="v" id="v2">$162.00</span>
+    </div>
+    <div class="r">
+      <span class="k" id="k3">Cost to buy at best pack price</span>
+      <span class="v" id="v3">$249.99</span>
+    </div>
+  </div>
+
+  <p class="foot" id="foot">Rates verified 10 Dec 2026 · DevEx pays out only Earned Robux, 30,000 R$ minimum per cash-out.</p>
+
+  <p class="credit">
+    <a href="https://happytime1991.github.io/robux-devex-calculator/" target="_blank" rel="noopener">Calculator by Robux DevEx Hub</a>
+    <span>Free · no data sent</span>
+  </p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Roblox rates, verified 10 December 2026 (same constants as the full calculator) */
+  var DEVEX = 0.0038;      // standard DevEx rate, since 2025-09-05
+  var DEVEX_US18 = 0.0054; // US 18+ rate, since 2026-06-08
+  var BEST_RATE = 199.99 / 24000; // cheapest US web pack, $0.0083329 per Robux
+  var FEE = 0.30;          // Roblox marketplace fee
+  var MIN_EARNED = 30000;
+
+  /* ECB reference rates, 9 Dec 2026 — refreshed live when the API is reachable */
+  var FX_FALLBACK = {USD:1, KRW:1319.41, EUR:0.91912, JPY:161.19, GBP:0.76645};
+  var FX = Object.assign({}, FX_FALLBACK);
+  var cur = "USD";
+  var ZERO_DEC = {KRW:true, JPY:true};
+
+  var $ = function(id){ return document.getElementById(id); };
+  var amount = $("amount");
+
+  function money(usd){
+    var v = usd * (FX[cur] || 1);
+    var d = ZERO_DEC[cur] ? (Math.abs(v) < 100 ? 2 : 0) : (Math.abs(v) < 1 ? 4 : 2);
+    try {
+      return new Intl.NumberFormat("en-US", {style:"currency", currency:cur,
+        minimumFractionDigits:d, maximumFractionDigits:d}).format(v);
+    } catch(e){
+      return (cur === "USD" ? "$" : "") + v.toFixed(d) + " " + cur;
+    }
+  }
+  function rx(n){
+    return Math.round(n).toLocaleString("en-US") + " R$";
+  }
+  function num(n){ return n.toLocaleString("en-US", {maximumFractionDigits:0}); }
+  function parseVal(){
+    var raw = (amount.value || "").replace(/[^0-9.]/g, "");
+    var n = parseFloat(raw);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+  function setText(id, txt){ var el = $(id); if (el) el.textContent = txt; }
+
+  var mode = "conv";
+
+  function render(){
+    var v = parseVal();
+
+    if (mode === "conv") {
+      setText("v1", money(v * DEVEX));
+      setText("v2", money(v * DEVEX_US18));
+      setText("v3", money(v * BEST_RATE));
+      setText("n1", rx(v) + " × $0.0038 per Earned Robux");
+      setText("foot", v < MIN_EARNED
+        ? "Below the 30,000 R$ minimum — you need " + rx(MIN_EARNED - v) + " more Earned Robux to request a cash-out."
+        : "Rates verified 10 Dec 2026 · US 18+ $0.0054 applies only to eligible US 18+ in-experience spend.");
+    } else {
+      var net = v * (1 - FEE);
+      var fee = v - net;
+      setText("v1", rx(net));
+      setText("v2", rx(fee));
+      setText("v3", money(net * DEVEX));
+      setText("n1", rx(v) + " − 30% marketplace fee = " + rx(net));
+      setText("foot", "Sale price minus Roblox's 30% marketplace fee. To net a target amount, divide it by 0.70.");
+    }
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      mode = btn.getAttribute("data-mode");
+      document.querySelectorAll("[data-mode]").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var conv = mode === "conv";
+      setText("inputLabel", conv ? "Robux amount" : "Item sale price");
+      setText("k1", conv ? "DevEx cash-out" : "You receive (70%)");
+      setText("k2", conv ? "US 18+ rate" : "Roblox keeps (30%)");
+      setText("k3", conv ? "Cost to buy at best pack price" : "Cash value of your share");
+      $("cur").parentNode.style.display = conv ? "" : "none";
+      amount.value = conv ? "30,000" : "1,000";
+      render();
+    });
+  });
+
+  amount.addEventListener("input", render);
+  amount.addEventListener("blur", function(){
+    amount.value = num(parseVal());
+    render();
+  });
+
+  $("cur").addEventListener("change", function(){
+    cur = this.value;
+    render();
+  });
+
+  /* live FX, silent on failure */
+  function fetchFx(){
+    if (!window.fetch) return;
+    fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW,EUR,JPY,GBP")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data || !data.rates) return;
+        var ok = true;
+        ["KRW","EUR","JPY","GBP"].forEach(function(c){
+          var x = data.rates[c];
+          if (!x || x <= 0 || Math.abs(x - FX_FALLBACK[c]) / FX_FALLBACK[c] > 0.25) ok = false;
+          else FX[c] = x;
+        });
+        if (!ok) { FX = Object.assign({}, FX_FALLBACK); return; }
+        render();
+      })
+      .catch(function(){ /* keep the reference rates */ });
+  }
+
+  render();
+  fetchFx();
+})();
+</script>
+</body>
+</html>
