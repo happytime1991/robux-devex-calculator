@@ -49,5 +49,6 @@ assets/make_og.py   script that generated the OG card
 
 ## Notes
 
-- No tracking, no cookies, no storage: every calculation runs in the browser.
+- No cookies and no storage of inputs: every calculation runs in the browser. Page views are counted in
+  aggregate with GoatCounter (cookie-free, no personal data, honours Do Not Track).
 - Not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Robux and DevEx are trademarks of Roblox Corporation.

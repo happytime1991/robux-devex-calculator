@@ -64,7 +64,7 @@
 
     <div class="answer">
       <span class="k">In one paragraph</span>
-      <p>We do not ask for your name, email address or any other personal information, and the numbers you type into the calculators never leave your browser. The site is served by GitHub Pages, which keeps standard server logs, and it shows advertising through Google AdSense, which uses cookies to serve and measure ads. You can turn off personalised advertising through Google's Ads Settings at any time.</p>
+      <p>We do not ask for your name, email address or any other personal information, and the numbers you type into the calculators never leave your browser. The site is served by GitHub Pages, which keeps standard server logs, and it shows advertising through Google AdSense, which uses cookies to serve and measure ads. Page views are counted anonymously and in aggregate, without cookies. You can turn off personalised advertising through Google's Ads Settings at any time.</p>
     </div>
 
     <section class="section">
@@ -78,12 +78,14 @@
         <ul>
           <li>There is no account, sign-up, contact form, comment section or newsletter.</li>
           <li>Amounts you type into a calculator are processed in your browser by JavaScript. They are not transmitted to us, logged, or stored anywhere, and they disappear when you close the page.</li>
-          <li>We do not set first-party cookies, and we do not use a first-party analytics service.</li>
+          <li>We do not set first-party cookies. The only visitor statistics we keep are anonymous, aggregate page-view counts from a cookie-free analytics service (section 3).</li>
           <li>We do not knowingly collect information from anyone, including children under 13.</li>
         </ul>
 
-        <h2>3. Technical data collected by our host</h2>
+        <h2>3. Technical data collected by our host and our analytics service</h2>
         <p>The site is hosted on GitHub Pages. Like any web host, GitHub may record standard technical information when it serves a page — such as your IP address, browser user agent, the URL requested, the referring page and the time of the request — in server logs used for security, abuse prevention and service operation. That data is generated and held by GitHub under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow noopener" target="_blank">GitHub Privacy Statement</a>. We do not receive it in a form that identifies individual visitors and we do not combine it with any other information.</p>
+        <p>To see how many people use the site, which pages they read and which sites send them, pages load a small script (about 3.5&nbsp;KB) from <a href="https://www.goatcounter.com/" rel="nofollow noopener" target="_blank">GoatCounter</a>, an open-source analytics service that works without cookies. It sends the address of the page you opened, the page that referred you to us, the country your request comes from, and general browser and screen-size information to <code>happytime1991.goatcounter.com</code>.</p>
+        <p>GoatCounter keeps only daily and hourly totals — for example "one view of the home page from Germany on 10 December" — with no way to link one total to another. It sets no cookies and stores nothing in your browser, does not keep your IP address or the full user-agent string, and keeps no individual visit history. We cannot identify you, follow you to another site, or build a profile of you. If your browser sends Do Not Track, the script does not count the visit at all.</p>
 
         <h2>4. Cookies</h2>
         <p>A cookie is a small text file placed on your device by a website. The RobuxCalc pages themselves do not place cookies. Cookies may be placed by third parties whose services appear on the site — principally our advertising partner, Google.</p>
@@ -117,7 +119,7 @@
         <p>California residents: we do not sell or share personal information as those terms are defined by the CCPA/CPRA, beyond any sharing performed by advertising partners, which you can limit through the opt-out links above and through any consent message shown on the site.</p>
 
         <h2>10. Data retention</h2>
-        <p>We retain no visitor data, because we collect none. Calculator inputs exist only in your browser's memory for the duration of the page view. Data held by GitHub and Google is retained according to their own policies.</p>
+        <p>We hold no information about individual visitors. The only visitor figures we keep are the aggregate page-view counts described in section 3; they contain no identifier and cannot be traced back to a person. Calculator inputs exist only in your browser's memory for the duration of the page view. Data held by GitHub, Google and GoatCounter is retained according to their own policies.</p>
 
         <h2>11. Security</h2>
         <p>The site is served over HTTPS. Because there is no login, no database and no server-side processing of your inputs, there is no store of user data on our side that could be breached.</p>
@@ -210,5 +212,12 @@
   ]
 }
 </script>
+    <!-- GoatCounter: cookie-free aggregate visitor stats; honours Do Not Track -->
+    <script>
+      window.goatcounter = {
+        no_onload: 'doNotTrack' in navigator && (navigator.doNotTrack === '1' || window.doNotTrack === '1')
+      };
+    </script>
+    <script data-goatcounter="https://happytime1991.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
