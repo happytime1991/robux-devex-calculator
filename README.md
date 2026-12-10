@@ -52,3 +52,13 @@ assets/make_og.py   script that generated the OG card
 - No cookies and no storage of inputs: every calculation runs in the browser. Page views are counted in
   aggregate with GoatCounter (cookie-free, no personal data, honours Do Not Track).
 - Not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Robux and DevEx are trademarks of Roblox Corporation.
+
+## Visitor stats
+
+Page views are counted by [GoatCounter](https://www.goatcounter.com/): cookie-free, aggregate only,
+no personal data, and visitors whose browser sends Do Not Track are not counted at all.
+The script lives just before `</body>` on every page except `embed.html`, which is shown inside other
+sites and would otherwise count their traffic.
+
+- Dashboard: <https://happytime1991.goatcounter.com/>
+- Exclude your own views in one browser: open any page with `#toggle-goatcounter` at the end of the URL.
